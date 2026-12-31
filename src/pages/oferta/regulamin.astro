@@ -1,149 +1,66 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+
+// Oficjalna treść regulaminu Towarzystwa
+const punkty = [
+	'Regulamin dotyczy osób korzystających z zajęć hipoterapeutycznych oraz uczestniczących w imprezach organizowanych przez Towarzystwo.',
+	'Podstawą przyjęcia na hipoterapię jest dostarczenie skierowania lekarskiego zawierającego rozpoznanie i informację o braku przeciwwskazań do korzystania z tej formy terapii. Skierowania muszą być aktualizowane co najmniej raz w roku. Ze względu na bezpieczeństwo pacjenta terapeuta ma prawo domagać się dodatkowych badań lekarskich lub konsultacji.',
+	'Zajęcia dla jednego dziecka prowadzone są przez jednego terapeutę.',
+	'Jedno zajęcie hipoterapeutyczne trwa 30 minut.',
+	'Każdy pacjent korzysta z zajęć hipoterapeutycznych w ustalonym z terapeutą dniu i godzinie. Ilość i harmonogram zajęć każdego pacjenta powinny być zaplanowana indywidualnie najpóźniej do 5-go dnia danego miesiąca.',
+	'Koszt zajęć naliczany będzie na podstawie zaplanowanego na dany miesiąc harmonogramu zgodnie z cennikiem znajdującym się na stronie internetowej Towarzystwa.',
+	'W razie absencji pacjenta nieprzewidzianej w harmonogramie zajęcia będą liczone jako odbyte.',
+	'Należność za zaplanowane comiesięczne zajęcia należy regulować z góry do 10-go każdego miesiąca na konto Towarzystwa. Terapeuta ma prawo wymagać dowodu wpłaty.',
+	'W wyjątkowych sytuacjach (np. zbyt niska temperatura, brak prądu, choroba) terapeuta może odwołać zajęcia, mając obowiązek odpowiednio wcześniej powiadomić o tym pacjentów. Odwołane przez terapeutę zajęcia nie są uwzględniane w rozliczeniu.',
+	'Osoby uczestniczące w imprezach organizowanych przez Towarzystwo zobowiązane są do przestrzegania regulaminów indywidualnie przygotowanych na daną imprezę.',
+	'Aby zwiększyć bezpieczeństwo i/lub skuteczność terapii hipoterapeuta ma prawo poprosić opiekuna dziecka o pomoc przy asekuracji lub przy prowadzeniu konia.',
+	'Uczestnicy zajęć i osoby towarzyszące zobowiązane są do przestrzegania następujących zasad bezpieczeństwa:',
+];
+
+// Rozwinięcie ostatniego punktu
+const zasadyBezpieczenstwa = [
+	'przebywając na terenie ośrodka należy stosować się do obowiązujących w ośrodku przepisów, uwag gospodarzy lub terapeutów,',
+	'przy koniach tj. w stajni, na ujeżdżalni, na padoku należy zachować spokój - nie biegać, nie krzyczeć, nie wykonywać gwałtownych ruchów, nie otwierać przy koniach parasoli itp.,',
+	'wszystkie czynności przy koniu i na koniu, w tym wsiadanie i zsiadanie wolno wykonywać tylko i wyłącznie w obecności terapeuty,',
+	'nie wolno podchodzić do konia od tyłu,',
+	'zabronione jest samodzielne wchodzenie do boksów koni,',
+	'ewentualne karmienie koni należy uzgodnić z terapeutą,',
+	'dzieci mogą poruszać się na terenie ośrodka tylko w obecności opiekuna,',
+	'jeśli terapeuta nie zdecyduje inaczej, podczas jazdy na koniu obowiązują kaski ochronne,',
+	'zabrania się pozostawiania śmieci oraz niszczenia dobytku znajdującego się w ośrodku,',
+	'palenie papierosów na terenie ośrodka jest zabronione,',
+	'wjeżdżając samochodem na teren ośrodka lub przejeżdżając koło koni należy zachować ostrożność i ograniczyć prędkość do minimum,',
+	'samochody można parkować tylko w wyznaczonych do tego miejscach,',
+	'nie wolno używać klaksonów.',
+];
 ---
 
 <MainLayout title="Regulamin">
 	<PageHero
-		title="Regulamin zajęć"
-		subtitle="Zasady uczestnictwa w terapii, wymagania bezpieczeństwa oraz obowiązki uczestników i opiekunów"
+		title="Regulamin Towarzystwa"
+		subtitle="Zasady korzystania z zajęć hipoterapeutycznych i udziału w imprezach Towarzystwa"
 		breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Oferta', href: '/oferta/' }, { label: 'Regulamin' }]}
 	/>
 	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
 		<!-- Regulations Content -->
-		<div class="space-y-8">
-			<!-- §1 -->
-			<section class="card p-8">
-				<h2 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					§1. Postanowienia ogólne
-				</h2>
-				<ol class="list-decimal list-inside space-y-3 text-gray-700 leading-relaxed">
-					<li>Regulamin określa zasady uczestnictwa w zajęciach hipoterapeutycznych organizowanych przez Bydgoskie Towarzystwo Hipoterapii i Psychoterapii.</li>
-					<li>Zajęcia hipoterapeutyczne prowadzone są przez wykwalifikowaną kadrę posiadającą odpowiednie uprawnienia.</li>
-					<li>Uczestnictwo w zajęciach wymaga akceptacji niniejszego regulaminu oraz przestrzegania wszystkich zawartych w nim zasad.</li>
-					<li>Regulamin obowiązuje wszystkich uczestników zajęć, ich opiekunów oraz towarzyszące im osoby.</li>
-				</ol>
-			</section>
-
-			<!-- §2 -->
-			<section class="card p-8">
-				<h2 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					§2. Wymagania zdrowotne
-				</h2>
-				<div class="space-y-4">
-					<p class="text-gray-700 font-medium">Do udziału w zajęciach hipoterapeutycznych wymagane są następujące dokumenty:</p>
-					<ul class="list-disc list-inside space-y-2 text-gray-700 leading-relaxed ml-4">
-						<li>Aktualne zaświadczenie lekarskie o braku przeciwwskazań do hipoterapii (nie starsze niż 6 miesięcy)</li>
-						<li>Wypełniony wywiad zdrowotny</li>
-						<li>Zgodę lekarza prowadzącego w przypadku schorzeń przewlekłych</li>
-					</ul>
-
-					<div class="bg-red-50 border-l-4 border-red-400 p-4 mt-6">
-						<h3 class="font-semibold text-red-800 mb-2">Przeciwwskazania bezwzględne:</h3>
-						<ul class="list-disc list-inside space-y-1 text-red-700 text-sm">
-							<li>Niestabilność kręgosłupa szyjnego</li>
-							<li>Złamania kości</li>
-							<li>Stany zapalne stawów</li>
-							<li>Choroby skóry (odleżyny, egzemy)</li>
-							<li>Alergia na sierść końską</li>
-							<li>Epilepsja niestabilna</li>
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<!-- §3 -->
-			<section class="card p-8">
-				<h2 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					§3. Zasady bezpieczeństwa
-				</h2>
-				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-					<div>
-						<h3 class="font-semibold text-gray-900 mb-3 flex items-center">
-							<svg class="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-							</svg>
-							Obowiązki uczestnika
-						</h3>
-						<ul class="space-y-2 text-gray-700 text-sm">
-							<li>• Punktualne przybycie na zajęcia</li>
-							<li>• Odpowiedni strój (długie spodnie, buty z piętą)</li>
-							<li>• Zakaz spożywania alkoholu przed zajęciami</li>
-							<li>• Stosowanie się do poleceń terapeuty</li>
-							<li>• Zachowanie spokoju w obecności koni</li>
-						</ul>
-					</div>
-					<div>
-						<h3 class="font-semibold text-gray-900 mb-3 flex items-center">
-							<svg class="w-5 h-5 text-red-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L5.732 15.5c-.77.833.192 2.5 1.732 2.5z"></path>
-							</svg>
-							Zakazy
-						</h3>
-						<ul class="space-y-2 text-gray-700 text-sm">
-							<li>• Hałasowanie w stajni</li>
-							<li>• Karmienie koni bez pozwolenia</li>
-							<li>• Samodzielne prowadzenie konia</li>
-							<li>• Fotografowanie bez zgody</li>
-							<li>• Przebywanie na terenie bez nadzoru</li>
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<!-- §4 -->
-			<section class="card p-8">
-				<h2 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					§4. Opłaty i płatności
-				</h2>
-				<div class="space-y-4">
-					<div class="bg-blue-50 border-l-4 border-blue-400 p-4">
-						<h3 class="font-semibold text-blue-800 mb-2">Zasady płatności:</h3>
-						<ul class="list-disc list-inside space-y-1 text-blue-700 text-sm">
-							<li>Opłaty uiszczane z góry za miesiąc lub pojedyncze zajęcia</li>
-							<li>Możliwość płatności gotówką lub przelewem</li>
-							<li>Przy rezygnacji należy odwołać zajęcia 24h wcześniej</li>
-							<li>Brak zwrotu za nieusprawiedliwione nieobecności</li>
-						</ul>
-					</div>
-					<p class="text-gray-600 text-sm">
-						Aktualne cenniki dostępne są w <a href="/oferta/" class="text-primary-600 hover:text-primary-700 underline">ofercie</a>
-						lub u koordynatora zajęć.
-					</p>
-				</div>
-			</section>
-
-			<!-- §5 -->
-			<section class="card p-8">
-				<h2 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					§5. Odpowiedzialność
-				</h2>
-				<div class="space-y-4 text-gray-700 leading-relaxed">
-					<p>Towarzystwo podejmuje wszelkie środki w celu zapewnienia bezpieczeństwa podczas zajęć, jednak:</p>
-					<ul class="list-disc list-inside space-y-2 ml-4">
-						<li>Uczestnik/opiekun ponosi odpowiedzialność za szkody powstałe wskutek nieprzestrzegania regulaminu</li>
-						<li>Towarzystwo nie ponosi odpowiedzialności za rzeczy osobiste pozostawione na terenie ośrodka</li>
-						<li>W przypadku wypadku należy niezwłocznie powiadomić terapeutę</li>
-					</ul>
-				</div>
-			</section>
-
-			<!-- §6 -->
-			<section class="card p-8">
-				<h2 class="text-2xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					§6. Postanowienia końcowe
-				</h2>
-				<div class="space-y-3 text-gray-700 leading-relaxed">
-					<ol class="list-decimal list-inside space-y-2">
-						<li>Regulamin wchodzi w życie z dniem podpisania umowy na zajęcia</li>
-						<li>Zmiany regulaminu wymagają formy pisemnej</li>
-						<li>W sprawach nieuregulowanych stosuje się przepisy Kodeksu Cywilnego</li>
-						<li>Wszelkie spory rozstrzygane są przez sąd właściwy dla siedziby Towarzystwa</li>
-					</ol>
-				</div>
-			</section>
-		</div>
+		<section class="card p-8">
+			<p class="text-gray-700 leading-relaxed mb-8">
+				Zakres i zasady działalności Towarzystwa określa <a href="/towarzystwo/statut/" class="text-primary-600 hover:text-primary-700 underline">Statut</a>.
+				Towarzystwo objęte jest patronatem Polskiego Towarzystwa Hipoterapeutycznego i posiada prawo prowadzenia praktyk dla przyszłych hipoterapeutów.
+			</p>
+			<ol class="list-decimal pl-6 space-y-4 text-gray-700 leading-relaxed marker:font-semibold marker:text-primary-700">
+				{punkty.map((punkt) => <li class="pl-2">{punkt}</li>)}
+			</ol>
+			<ul class="list-disc pl-14 mt-3 space-y-2 text-gray-700 leading-relaxed">
+				{zasadyBezpieczenstwa.map((zasada) => <li>{zasada}</li>)}
+			</ul>
+			<p class="mt-8 pt-6 border-t border-gray-200 text-gray-700">
+				Aktualny cennik: <a href="/oferta/" class="text-primary-600 hover:text-primary-700 underline">oferta</a>.
+			</p>
+			<p class="mt-4 text-gray-700 font-medium">Zarząd BTHip „Myślęcinek”</p>
+		</section>
 
 		<!-- Contact CTA -->
 		<section class="bg-gray-50 rounded-2xl p-8 text-center mt-12">

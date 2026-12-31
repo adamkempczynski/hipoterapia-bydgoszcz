@@ -1,6 +1,267 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+
+// Oficjalna treść statutu. Numeracja (1. / 1) / a)) jest częścią tekstu, bo paragrafy odwołują się do ustępów i punktów.
+const rozdzialy = [
+	{
+		nr: 'ROZDZIAŁ I',
+		nazwa: 'Nazwa, teren działania, siedziba',
+		paragrafy: [
+			{ nr: 1, tresc: [
+				'Stowarzyszenie nosi nazwę Bydgoskie Towarzystwo Hipoterapeutyczne „Myślęcinek”, zwane jest dalej Towarzystwem.',
+			] },
+			{ nr: 2, tresc: [
+				'Terenem działania Towarzystwa jest miasto Bydgoszcz, obszar Rzeczypospolitej Polskiej oraz Unii Europejskiej.',
+			] },
+			{ nr: 3, tresc: [
+				'Siedzibą Towarzystwa jest miasto Bydgoszcz.',
+			] },
+		],
+	},
+	{
+		nr: 'ROZDZIAŁ II',
+		nazwa: 'Postanowienia ogólne',
+		paragrafy: [
+			{ nr: 4, tresc: [
+				'Towarzystwo posiada osobowość prawną.',
+			] },
+			{ nr: 5, tresc: [
+				'Towarzystwo prowadzi działalność pożytku publicznego na rzecz ogółu społeczeństwa a szczególnie na rzecz niepełnosprawnych: dzieci, młodzieży, osób dorosłych i ich rodzin.',
+			] },
+			{ nr: 6, tresc: [
+				'Towarzystwo zrzesza na zasadach dobrowolności osoby zainteresowane wspieraniem i rozwojem usprawniania osób niepełnosprawnych głównie metodą hipoterapii.',
+			] },
+			{ nr: 7, tresc: [
+				'Działalność Towarzystwa opiera się przede wszystkim na pracy społecznej jej członków.',
+			] },
+			{ nr: 8, tresc: [
+				'Towarzystwo może do realizacji celów statutowych zatrudniać pracowników oraz współpracować z wolontariuszami.',
+			] },
+			{ nr: 9, tresc: [
+				'Towarzystwo ma prawo używać odznak i pieczęci zgodnie z obowiązującymi w tym zakresie przepisami',
+			] },
+			{ nr: 10, tresc: [
+				'Towarzystwo współpracuje z Polskim Towarzystwem Hipoterapeutycznym oraz z innymi zrzeszeniami i organizacjami na zasadach dobrowolności i równości.',
+			] },
+			{ nr: 11, tresc: [
+				'Towarzystwo może prowadzić działalność gospodarczą zgodnie z obowiązującymi przepisami, z której dochód w całości przeznaczony będzie na cele statutowe Towarzystwa.',
+			] },
+		],
+	},
+	{
+		nr: 'ROZDZIAŁ III',
+		nazwa: 'Cele i środki działania',
+		paragrafy: [
+			{ nr: 12, tresc: [
+				'1. Celem Towarzystwa jest:',
+				'1) działanie na rzecz osób niepełnosprawnych',
+				'2) ochrona i promocja zdrowia',
+				'3) nauka, edukacja, oświata i wychowanie',
+				'4) krajoznawstwo oraz wypoczynek dzieci i młodzieży',
+				'5) upowszechnianie kultury fizycznej i sportu',
+				'6) promocja i organizacja wolontariatu.',
+			] },
+			{ nr: 13, tresc: [
+				'Towarzystwo realizuje swoje cele poprzez:',
+				'1. Działalność nieodpłatną pożytku publicznego w zakresie:',
+				'1) upowszechniania wiedzy na temat hipoterapii jako skutecznej metody oddziaływania psychosocjologicznego, pedagogicznego i rehabilitacyjnego w wybranych schorzeniach oraz wiedzy na temat niepełnosprawności i profilaktyki zdrowotnej, realizowane poprzez:',
+				'a) organizowanie odczytów, spotkań, imprez promocyjno - reklamowych;',
+				'b) wydawanie informatorów, biuletynów dla członków Towarzystwa i osób zawodowo związanych z terapią dzieci, młodzieży i osób dorosłych.',
+				'2) organizowania integracyjnych zabaw, imprez rekreacyjnych, imprez sportowych dla członków Towarzystwa i ich rodzin.',
+				'3) promocji i organizacji wolontariatu.',
+				'2. Działalność odpłatną pożytku publicznego w zakresie:',
+				'1) prowadzenia zajęć terapeutycznych i rehabilitacyjnych, głównie metodą hipoterapii i terapeutycznej jazdy konnej.',
+				'2) upowszechniania wiedzy na temat hipoterapii jako skutecznej metody oddziaływania psychosocjologicznego, pedagogicznego i rehabilitacyjnego w wybranych schorzeniach oraz wiedzy na temat niepełnosprawności i profilaktyki zdrowotnej, realizowane poprzez:',
+				'a) organizowanie szkoleń, kursów, praktyk zawodowych, konferencji, sympozjów dla osób zawodowo związanych ze środowiskiem niepełnosprawnych, w tym terapeutów;',
+				'b) wydawanie czasopism, książek i filmów.',
+				'3) organizowania integracyjnych imprez rekreacyjnych i sportowych dla osób nie zrzeszonych w Towarzystwie.',
+				'4) organizowania wypoczynku dzieci i młodzieży z deficytami zdrowotnymi na turnusach rehabilitacyjnych, integracyjnych obozach, biwakach i wycieczkach krajoznawczych.',
+			] },
+		],
+	},
+	{
+		nr: 'ROZDZIAŁ IV',
+		nazwa: 'Członkowie, ich prawa i obowiązki',
+		paragrafy: [
+			{ nr: 14, tresc: [
+				'1. Członkowie Towarzystwa dzielą się na:',
+				'1) członków zwyczajnych,',
+				'2) członków wspierających,',
+				'3) członków honorowych.',
+			] },
+			{ nr: 15, tresc: [
+				'Członkami zwyczajnymi mogą być pełnoletni obywatele polscy i innych państw, posiadający pełną zdolność do czynności prawnych i nie pozbawieni praw publicznych, pragnący dobrowolnie uczestniczyć w realizacji zadań statutowych Towarzystwa.',
+			] },
+			{ nr: 16, tresc: [
+				'1. Członkami wspierającymi mogą być pełnoletni obywatele polscy i innych państw oraz osoby prawne, które zadeklarowały stałą współpracę i pomoc finansową lub rzeczową Towarzystwu w realizacji statutowych celów.',
+				'2. Osoba prawna działa w Towarzystwie poprzez swego upoważnionego przedstawiciela.',
+			] },
+			{ nr: 17, tresc: [
+				'Członkami honorowymi mogą zostać osoby szczególnie zasłużone dla urzeczywistniania celów statutowych Towarzystwa.',
+			] },
+			{ nr: 18, tresc: [
+				'1. Członkowie zwyczajni i wspierający przyjmowani są uchwałą Zarządu Towarzystwa, na podstawie zgłoszonej pisemnej deklaracji przystąpienia do Towarzystwa.',
+				'2. Nadanie godności członka honorowego następuje uchwałą Walnego Zebrania Członków, w drodze jawnego głosowania zwykłą większością głosów.',
+			] },
+			{ nr: 19, tresc: [
+				'1. Członkowie zwyczajni mają prawo:',
+				'1) wybierać i być wybieranym do władz Towarzystwa,',
+				'2) współuczestniczyć w tworzeniu programu działania Towarzystwa i jego realizacji,',
+				'3) zgłaszać do władz Towarzystwa wnioski dotyczące programu i metod pracy,',
+				'4) korzystać z pomocy organizacyjnej i materiałów szkoleniowych Towarzystwa,',
+				'5) wglądu do rocznych sprawozdań finansowych składanych przez Władze Towarzystwa,',
+				'6) w przypadku skreślenia z listy członków, wnoszenia odwołania do Walnego Zebrania Członków w ciągu 14 dni od chwili otrzymania na piśmie powiadomienia o skreśleniu,',
+				'7) do ulg, określonych przez Zarząd Towarzystwa, w przypadku terminowego wnoszenia opłat za zajęcia.',
+			] },
+			{ nr: 20, tresc: [
+				'Członkowie wspierający i honorowi posiadają prawa określone w §19, z wyłączeniem pktu 1.',
+			] },
+			{ nr: 21, tresc: [
+				'1. Członkowie zobowiązani są do:',
+				'1) sumiennego przestrzegania postanowień Statutu, regulaminów i uchwał władz Towarzystwa, w tym wynikających z pełnienia określonej funkcji,',
+				'2) prezentowania celów i programu Towarzystwa na zewnątrz,',
+				'3) uczestniczenia w pracach, akcjach i imprezach organizowanych przez władze Towarzystwa,',
+				'4) terminowego wnoszenia opłat członkowskich i innych zobowiązań na rzecz Towarzystwa.',
+				'2. Członkowie wspierający i honorowi zwolnieni są z wszelkich opłat.',
+			] },
+			{ nr: 22, tresc: [
+				'1. Ustanie członkostwa następuje w przypadku:',
+				'1) Dobrowolnej rezygnacji z przynależności do Towarzystwa, złożonej na piśmie Zarządowi,',
+				'2) skreślenia z listy członków uchwałą Zarządu z powodu:',
+				'a) rażącego nie wypełniania obowiązków, prowadzenia działalności przynoszącej ujmę dobremu imieniu Towarzystwa,',
+				'b) niepłacenia przez okres 12 m-cy składek członkowskich, mimo pisemnego upomnienia.',
+				'3) skazania prawomocnym wyrokiem sądu powszechnego na karę dodatkową utraty praw publicznych,',
+				'4) śmierci członka lub utraty osobowości prawnej.',
+			] },
+		],
+	},
+	{
+		nr: 'ROZDZIAŁ V',
+		nazwa: 'Władze Towarzystwa',
+		paragrafy: [
+			{ nr: 23, tresc: [
+				'1. Władzami Towarzystwa są:',
+				'1) Walne Zebranie Członków,',
+				'2) Zarząd Towarzystwa,',
+				'3) Komisja Rewizyjna.',
+			] },
+			{ nr: 24, tresc: [
+				'1. Walne Zebranie Członków jest najwyższą władzą Towarzystwa.',
+				'2. Walne Zebranie Członków może być zwyczajne i nadzwyczajne.',
+				'3. Zwyczajne Walne Zebranie Członków winno odbyć się raz do roku.',
+				'4. Uchwałę o zwołaniu zwyczajnego Walnego Zebrania Członków podejmuje Zarząd Towarzystwa.',
+				'5. Nadzwyczajne Walne Zebranie Członków zwołuje Zarząd:',
+				'1) z własnej inicjatywy,',
+				'2) na wniosek Komisji Rewizyjnej,',
+				'3) na wniosek 1/3 ogólnej liczby członków zwyczajnych.',
+				'6. Nadzwyczajne Walne Zebranie Członków rozpatruje jedynie sprawy, dla których zostało zwołane.',
+				'7. Zarząd Towarzystwa zobowiązany jest na 30 dni przed, powiadomić członków o porządku obrad, czasie i miejscu odbycia Walnego Zebrania.',
+			] },
+			{ nr: 25, tresc: [
+				'1. W Walnym Zebraniu Członków biorą udział:',
+				'1) członkowie zwyczajni Towarzystwa z głosem stanowiącym,',
+				'2) członkowie wspierający, honorowi i osoby zaproszone, z głosem doradczym.',
+			] },
+			{ nr: 26, tresc: [
+				'1. Uchwały Walnego Zebrania Członków podejmowane są:',
+				'1) w I terminie zwykłą większością głosów, przy obecności co najmniej połowy członków zwyczajnych,',
+				'2) w II terminie zwykłą większością, bez względu na liczbę obecnych członków zwyczajnych.',
+			] },
+			{ nr: 27, tresc: [
+				'1. Do kompetencji Walnego Zebrania Członków należy podejmowanie uchwał:',
+				'1) w sprawie zmian w statucie,',
+				'2) o rozwiązaniu Towarzystwa,',
+				'3) o podstawowych sprawach organizacyjnych i programowych Towarzystwa,',
+				'4) o udzieleniu absolutorium ustępującemu Zarządowi - na wniosek Komisji Rewizyjnej,',
+				'5) w sprawie wyboru: pięciu członków Zarządu, w tym jego Prezesa, trzech członków Komisji Rewizyjnej, w tym jej Przewodniczącego. Dotyczy to także wyborów uzupełniających do tych organów, po wyczerpaniu trybu przewidzianego w § 28 ust. 3 oraz § 30 ust. 3,',
+				'6) w sprawie odwołań od skreślenia z listy członków,',
+				'7) o przyjęciu regulaminu pracy Zarządu i Komisji Rewizyjnej,',
+				'8) o przyjęciu sprawozdania z działalności Zarządu i Komisji Rewizyjnej.',
+				'2. Uchwały dotyczące pkt. 1-3,7,8 podejmowane są w głosowaniu jawnym, uchwały dotyczące pkt. 4-6 w głosowaniu tajnym.',
+			] },
+			{ nr: 28, tresc: [
+				'Zarząd Towarzystwa',
+				'1. Zarząd Towarzystwa wybierany jest na 3-letnią kadencję',
+				'2. Zarząd na I posiedzeniu wybiera ze swego grona dwóch wiceprezesów, sekretarza i skarbnika.',
+				'3. Zarząd w miejsce ustępujących członków Zarządu może powoływać do swego grona nowych członków, w liczbie nie przekraczającej 1/3 składu pochodzącego z wyboru.',
+				'4. Uchwały Zarządu podejmowane są w obecności Prezesa i co najmniej połowy liczby członków Zarządu zwykłą większością głosów.',
+				'5. Posiedzenia Zarządu odbywają się w miarę potrzeb, jednak nie rzadziej niż raz w kwartale.',
+				'6. Członkowie Zarządu zwolnieni są z opłat składek członkowskich.',
+				'7. Organizację i tryb pracy Zarządu określa jego regulamin.',
+			] },
+			{ nr: 29, tresc: [
+				'1. Do kompetencji Zarządu należy:',
+				'1) kierowanie bieżącą działalnością Towarzystwa,',
+				'2) reprezentowanie Towarzystwa na zewnątrz,',
+				'3) realizacja uchwał Walnego Zebrania,',
+				'4) rozstrzyganie wszelkich spraw nie zastrzeżonych dla Walnego Zebrania,',
+				'5) podejmowanie uchwał w sprawie przyjęcia nowych członków i skreślenia członków nie przestrzegających ustaleń statutu,',
+				'6) ustalanie wysokości i terminów wpisowego, składek członkowskich, innych opłat na rzecz Towarzystwa oraz stosowania ulg w opłatach,',
+				'7) coroczne składanie sprawozdań na Walnym Zebraniu z działalności Zarządu.',
+			] },
+			{ nr: 30, tresc: [
+				'Komisja Rewizyjna:',
+				'1. Komisja Rewizyjna jest organem powołanym na 3-letnią kadencję w celu kontrolowania działalności Towarzystwa w okresach między Walnymi Zebraniami.',
+				'2. W skład Komisji Rewizyjnej wchodzi 3 członków, w tym jej Przewodniczący.',
+				'3. Postanowienia § 28 ust. 3, stosuje się odpowiednio dla Komisji Rewizyjnej.',
+				'4. Komisja podejmuje uchwały w pełnym składzie na zasadzie zwykłej większości głosów w głosowaniu jawnym.',
+				'5. Członkowie Komisji nie mogą:',
+				'1) być członkami organu zarządzającego ani pozostawać z nimi w stosunku pokrewieństwa, powinowactwa lub podległości z tytułu zatrudnienia,',
+				'2) być skazani prawomocnymi wyrokami za przestępstwo z winy umyślnej,',
+				'3) otrzymywać z tytułu pełnionych funkcji w Komisji, zwrotu uzasadnionych kosztów lub wynagrodzenia w wysokości wyższej niż określone w art.8 pkt 8 ustawy z 3 marca 2000r. o wynagrodzeniu osób kierujących niektórymi podmiotami prawnymi.',
+				'6. Organizację i tryb pracy Komisji określa jej regulamin.',
+			] },
+			{ nr: 31, tresc: [
+				'1. Do kompetencji Komisji Rewizyjnej należy:',
+				'1) bieżące kontrolowanie zgodności działalności Towarzystwa z prawem, statutem Towarzystwa, uchwałami Walnego Zebrania oraz Zarządu,',
+				'2) co najmniej raz w roku kontrola całokształtu działalności Towarzystwa, ze szczególnym uwzględnieniem gospodarki finansowej Towarzystwa,',
+				'3) składanie sprawozdań na Walnym Zebraniu z oceny działania Towarzystwa oraz wnioskowanie o udzielenie absolutorium ustępującemu Zarządowi,',
+				'4) wnioskowanie do Zarządu o zwołanie Walnego Zebrania.',
+			] },
+		],
+	},
+	{
+		nr: 'ROZDZIAŁ VI',
+		nazwa: 'Majątek Towarzystwa',
+		paragrafy: [
+			{ nr: 32, tresc: [
+				'1. Majątek Towarzystwa stanowią nieruchomości, ruchomości, gotówka oraz papiery wartościowe.',
+				'2. Fundusze Towarzystwa tworzy się ze składek członkowskich, wpisowego, dotacji, darowizn, ze środków pochodzących z ofiarności publicznej, zapisów, spadków oraz dochodów z działalności gospodarczej.',
+				'3. Majątek i fundusze Towarzystwa służą do realizacji zadań statutowych.',
+				'4. Zabrania się:',
+				'1) udzielania pożyczek lub zabezpieczania zobowiązań majątkiem Towarzystwa w stosunku do jego członków, członków organów lub pracowników oraz osób, z którymi pracownicy pozostają w związku małżeńskim albo w stosunku pokrewieństwa lub powinowactwa w linii prostej, pokrewieństwa lub powinowactwa w linii bocznej do drugiego stopnia albo są związani z tytułu przysposobienia, opieki lub kurateli, zwanych dalej „osobami bliskimi”,',
+				'2) przekazywania majątku towarzystwa na rzecz jego członków, członków organów lub pracowników oraz ich osób bliskich, na zasadach innych niż w stosunku do osób trzecich, w szczególności jeżeli przekazanie to następuje bezpłatnie lub na preferencyjnych warunkach,',
+				'3) wykorzystywanie majątku Towarzystwa na rzecz członków, członków organów lub pracowników oraz ich osób bliskich na zasadach innych niż w stosunku do osób trzecich, chyba że to wykorzystanie wynika ze statutowego celu Towarzystwa,',
+				'4) zakupu na szczególnych zasadach towarów lub usług od podmiotów, w których uczestniczą członkowie Towarzystwa, członkowie jego organów lub pracownicy oraz ich osoby bliskie.',
+				'5. Za prowadzenie prawidłowej gospodarki finansowej odpowiedzialny jest Zarząd.',
+				'6. Do składania oświadczeń woli w sprawach majątkowych i podpisywania dokumentów finansowych upoważnieni są: prezes lub wiceprezes i skarbnik.',
+				'7. Dla ważności innych pism i dokumentów wymagany jest podpis Prezesa lub Wiceprezesa.',
+				'8. W razie podjęcia przez Walne Zebranie Członków uchwały o rozwiązaniu Towarzystwa, powołana Komisja Likwidacyjna przekaże majątek Towarzystwa stowarzyszeniu działającemu na rzecz środowiska osób niepełnosprawnych.',
+			] },
+		],
+	},
+	{
+		nr: 'ROZDZIAŁ VII',
+		nazwa: 'Postanowienia Końcowe',
+		paragrafy: [
+			{ nr: 33, tresc: [
+				'1. Uchwały w sprawie zmian statutu Towarzystwa podejmuje Walne Zebranie Członków większością 2/3 głosów, przy obecności co najmniej 50% członków uprawnionych do głosowania.',
+				'2. Rozwiązanie i likwidacja Towarzystwa następuje w drodze uchwały Walnego Zebrania Członków, jeżeli za jego rozwiązaniem głosowało 2/3 członków, przy obecności co najmniej 50% członków uprawnionych do głosowania.',
+				'3. Czynności związane z likwidacją Towarzystwa dokonuje Komisja Likwidacyjna, powołana przez Walne Zebranie Członków.',
+				'4. Z przeprowadzonych czynności likwidacyjnych sporządza się sprawozdanie, które składa się w Sądzie.',
+			] },
+		],
+	},
+];
+
+// Wcięcie zależnie od poziomu: litera, punkt, ustęp lub zwykły akapit
+function wciecie(wiersz: string) {
+	if (/^[a-z]\)/.test(wiersz)) return 'pl-16 -indent-5';
+	if (/^\d+\)/.test(wiersz)) return 'pl-11 -indent-5';
+	if (/^\d+\. /.test(wiersz)) return 'pl-5 -indent-5';
+	return '';
+}
 ---
 
 <MainLayout title="Statut Towarzystwa">
@@ -13,440 +274,30 @@ import PageHero from '../../components/PageHero.astro';
 	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 		<div class="space-y-12">
 
-			<!-- ROZDZIAŁ I -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ I — Nazwa, teren działania, siedziba
-				</h2>
+			{rozdzialy.map((rozdzial, i) => (
+				<section class="card p-8">
+					<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
+						{rozdzial.nr} - {rozdzial.nazwa}
+					</h2>
 
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 1</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Stowarzyszenie nosi nazwę: &bdquo;Bydgoskie Towarzystwo Hipoterapeutyczne Myślęcinek&rdquo;, zwane dalej Towarzystwem.
+					<div class="space-y-6">
+						{rozdzial.paragrafy.map((paragraf) => (
+							<div>
+								<h3 class="text-lg font-semibold text-primary-700 mb-3">§ {paragraf.nr}</h3>
+								<div class="space-y-2 text-gray-700 leading-relaxed">
+									{paragraf.tresc.map((wiersz) => <p class={wciecie(wiersz)}>{wiersz}</p>)}
+								</div>
+							</div>
+						))}
+					</div>
+
+					{i === rozdzialy.length - 1 && (
+						<p class="mt-8 pt-6 border-t border-gray-200 text-center text-sm text-gray-500">
+							Bydgoszcz, 18.10.2007
 						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 2</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Terenem działania Towarzystwa jest obszar Rzeczypospolitej Polskiej, a w zakresie współpracy międzynarodowej — zagranica.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 3</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Siedzibą Towarzystwa jest miasto Bydgoszcz.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<!-- ROZDZIAŁ II -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ II — Przepisy ogólne
-				</h2>
-
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 4</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo posiada osobowość prawną.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 5</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo prowadzi działalność pożytku publicznego na rzecz osób niepełnosprawnych — dzieci, młodzieży, osób dorosłych oraz ich rodzin.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 6</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo zrzesza osoby zainteresowane wspieraniem rehabilitacji za pomocą hipoterapii.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 7</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Działalność Towarzystwa opiera się na pracy społecznej ogółu członków.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 8</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo może zatrudniać pracowników oraz korzystać z pomocy wolontariuszy do prowadzenia swoich spraw.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 9</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo może posługiwać się godłem i pieczęcią zgodnie z obowiązującymi przepisami.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 10</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo współdziała z Polskim Towarzystwem Hipoterapeutycznym oraz innymi organizacjami na zasadzie dobrowolności i równości.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 11</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Towarzystwo może prowadzić działalność gospodarczą. Dochód z działalności gospodarczej przeznaczany jest w całości na realizację celów statutowych.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<!-- ROZDZIAŁ III -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ III — Cele i sposoby działania
-				</h2>
-
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 12</h3>
-						<p class="text-gray-700 mb-3">Celami Towarzystwa są:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Działalność na rzecz osób niepełnosprawnych — wsparcie rehabilitacyjne, terapeutyczne i społeczne.</li>
-							<li>Ochrona i promocja zdrowia.</li>
-							<li>Nauka, edukacja, oświata i wychowanie.</li>
-							<li>Turystyka i rekreacja.</li>
-							<li>Upowszechnianie kultury fizycznej i sportu.</li>
-							<li>Organizowanie i promowanie wolontariatu.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 13</h3>
-						<p class="text-gray-700 mb-3">Towarzystwo realizuje swoje cele poprzez działalność nieodpłatną i odpłatną:</p>
-
-						<p class="text-gray-700 font-medium mt-4 mb-2">Działalność nieodpłatna pożytku publicznego:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Edukacja hipoterapeutyczna — szerzenie wiedzy o hipoterapii jako metodzie rehabilitacji.</li>
-							<li>Organizowanie imprez integracyjnych dla osób niepełnosprawnych i ich rodzin.</li>
-							<li>Promocja i organizacja wolontariatu.</li>
-						</ol>
-
-						<p class="text-gray-700 font-medium mt-4 mb-2">Działalność odpłatna pożytku publicznego:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Prowadzenie zajęć terapeutycznych z zakresu hipoterapii.</li>
-							<li>Organizowanie i prowadzenie szkoleń z zakresu hipoterapii.</li>
-							<li>Organizowanie imprez rekreacyjnych i sportowych.</li>
-							<li>Organizowanie obozów i wyjazdów rehabilitacyjnych.</li>
-						</ol>
-					</div>
-				</div>
-			</section>
-
-			<!-- ROZDZIAŁ IV -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ IV — Członkowie, ich prawa i obowiązki
-				</h2>
-
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 14</h3>
-						<p class="text-gray-700 mb-3">Członkowie Towarzystwa dzielą się na:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>członków zwyczajnych,</li>
-							<li>członków wspierających,</li>
-							<li>członków honorowych.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 15</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Członkiem zwyczajnym Towarzystwa może być osoba dorosła posiadająca pełną zdolność do czynności prawnych, niepozbawiona praw publicznych.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 16</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Członkiem wspierającym może być osoba fizyczna dorosła lub osoba prawna, która udziela Towarzystwu stałej pomocy materialnej, finansowej lub organizacyjnej.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 17</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Członkiem honorowym może zostać osoba szczególnie zasłużona dla realizacji celów Towarzystwa.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 18</h3>
-						<p class="text-gray-700 mb-3">Przyjęcie w poczet członków Towarzystwa następuje:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Członków zwyczajnych i wspierających — uchwałą Zarządu, na podstawie pisemnej deklaracji.</li>
-							<li>Członków honorowych — uchwałą Walnego Zebrania Członków, na wniosek Zarządu.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 19</h3>
-						<p class="text-gray-700 mb-3">Członek zwyczajny Towarzystwa ma prawo:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Biernego i czynnego prawa wyborczego do władz Towarzystwa.</li>
-							<li>Współtworzenia programu działalności Towarzystwa.</li>
-							<li>Zgłaszania wniosków i postulatów dotyczących działalności Towarzystwa.</li>
-							<li>Korzystania ze szkoleń organizowanych przez Towarzystwo.</li>
-							<li>Wglądu w dokumenty finansowe Towarzystwa.</li>
-							<li>Odwołania się od uchwały Zarządu do Walnego Zebrania Członków w terminie 14 dni od otrzymania uchwały.</li>
-							<li>Korzystania ze zniżek w opłatach za zajęcia i imprezy organizowane przez Towarzystwo pod warunkiem terminowego opłacania składek członkowskich.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 20</h3>
-						<p class="text-gray-700 leading-relaxed">
-							Członkowie wspierający i honorowi mają te same prawa co członkowie zwyczajni, z wyjątkiem biernego i czynnego prawa wyborczego do władz Towarzystwa.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 21</h3>
-						<p class="text-gray-700 mb-3">Członkowie Towarzystwa są obowiązani:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Przestrzegać postanowień Statutu, regulaminów i uchwał władz Towarzystwa.</li>
-							<li>Propagować cele Towarzystwa i aktywnie uczestniczyć w ich realizacji.</li>
-							<li>Brać udział w pracach Towarzystwa.</li>
-							<li>Regularnie opłacać składki członkowskie (członkowie wspierający i honorowi są zwolnieni ze składek).</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 22</h3>
-						<p class="text-gray-700 mb-3">Członkostwo w Towarzystwie ustaje na skutek:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Dobrowolnej rezygnacji złożonej na piśmie Zarządowi.</li>
-							<li>Uchwały Zarządu podjętej w przypadku naruszenia postanowień Statutu, regulaminów lub uchwał władz Towarzystwa.</li>
-							<li>Uchwały Zarządu w przypadku nieusprawiedliwionego zalegania z opłatą składek członkowskich przez okres 12 miesięcy po uprzednim upomnieniu.</li>
-							<li>Utraty praw publicznych na mocy prawomocnego wyroku sądu.</li>
-							<li>Śmierci członka lub utraty osobowości prawnej przez członka wspierającego będącego osobą prawną.</li>
-						</ol>
-					</div>
-				</div>
-			</section>
-
-			<!-- ROZDZIAŁ V -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ V — Władze Towarzystwa
-				</h2>
-
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 23</h3>
-						<p class="text-gray-700 mb-3">Władzami Towarzystwa są:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Walne Zebranie Członków.</li>
-							<li>Zarząd.</li>
-							<li>Komisja Rewizyjna.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 24</h3>
-						<p class="text-gray-700 mb-3">Walne Zebranie Członków:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Walne Zebranie Członków może być zwyczajne lub nadzwyczajne.</li>
-							<li>Zwyczajne Walne Zebranie Członków zwoływane jest przez Zarząd raz w roku jako zebranie sprawozdawcze.</li>
-							<li>Nadzwyczajne Walne Zebranie Członków może być zwoływane z inicjatywy Zarządu, na wniosek Komisji Rewizyjnej lub na pisemny wniosek co najmniej 1/3 ogółu członków zwyczajnych.</li>
-							<li>O terminie, miejscu i porządku obrad Walnego Zebrania Członków Zarząd zawiadamia członków co najmniej 30 dni przed terminem zebrania.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 25</h3>
-						<p class="text-gray-700 leading-relaxed">
-							W Walnym Zebraniu Członków uczestniczą członkowie zwyczajni z głosem stanowiącym. Członkowie wspierający i honorowi uczestniczą z głosem doradczym.
-						</p>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 26</h3>
-						<p class="text-gray-700 mb-3">Zasady podejmowania uchwał przez Walne Zebranie Członków:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Uchwały Walnego Zebrania Członków podejmowane są zwykłą większością głosów.</li>
-							<li>W pierwszym terminie wymagana jest obecność co najmniej 50% uprawnionych do głosowania.</li>
-							<li>W drugim terminie uchwały podejmowane są bez względu na liczbę obecnych.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 27</h3>
-						<p class="text-gray-700 mb-3">Do kompetencji Walnego Zebrania Członków należy:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Uchwalanie zmian w Statucie Towarzystwa.</li>
-							<li>Podjęcie uchwały o rozwiązaniu Towarzystwa.</li>
-							<li>Rozpatrywanie spraw organizacyjnych Towarzystwa.</li>
-							<li>Wybór i odwoływanie władz Towarzystwa (Zarządu i Komisji Rewizyjnej).</li>
-							<li>Rozpatrywanie odwołań od uchwał Zarządu.</li>
-							<li>Uchwalanie regulaminów wewnętrznych.</li>
-							<li>Zatwierdzanie sprawozdań z działalności Zarządu i Komisji Rewizyjnej.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 28</h3>
-						<p class="text-gray-700 mb-3">Zarząd Towarzystwa:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Kadencja Zarządu trwa 3 lata.</li>
-							<li>Walne Zebranie Członków wybiera Prezesa Zarządu. Zarząd spośród swoich członków wybiera wiceprezesa, sekretarza i skarbnika.</li>
-							<li>Zarząd może dokooptować nowych członków w miejsce ustępujących w liczbie nieprzekraczającej 1/3 ogólnej liczby członków Zarządu.</li>
-							<li>Decyzje Zarządu zapadają przy udziale Prezesa oraz obecności co najmniej połowy członków Zarządu.</li>
-							<li>Zebrania Zarządu odbywają się nie rzadziej niż raz na kwartał.</li>
-							<li>Członkowie Zarządu są zwolnieni z opłacania składek członkowskich.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 29</h3>
-						<p class="text-gray-700 mb-3">Do obowiązków Zarządu należy:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Kierowanie bieżącą działalnością Towarzystwa i reprezentowanie go na zewnątrz.</li>
-							<li>Realizacja uchwał Walnego Zebrania Członków.</li>
-							<li>Przyjmowanie i usuwanie członków Towarzystwa.</li>
-							<li>Ustalanie wysokości składek członkowskich.</li>
-							<li>Składanie rocznych sprawozdań z działalności Towarzystwa.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 30</h3>
-						<p class="text-gray-700 mb-3">Komisja Rewizyjna:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Kadencja Komisji Rewizyjnej trwa 3 lata.</li>
-							<li>Komisja Rewizyjna składa się z 3 osób.</li>
-							<li>Członkowie Komisji Rewizyjnej nie mogą być jednocześnie członkami Zarządu ani pozostawać z nimi w stosunku pokrewieństwa, powinowactwa lub podległości z tytułu zatrudnienia.</li>
-							<li>Decyzje Komisji Rewizyjnej podejmowane są przy pełnym składzie, zwykłą większością głosów.</li>
-						</ol>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 31</h3>
-						<p class="text-gray-700 mb-3">Do kompetencji Komisji Rewizyjnej należy:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Kontrola zgodności działalności Towarzystwa z przepisami prawa, Statutem i uchwałami Walnego Zebrania Członków.</li>
-							<li>Przeprowadzanie corocznych audytów działalności i gospodarki finansowej Towarzystwa.</li>
-							<li>Składanie sprawozdań na Walnym Zebraniu Członków wraz z wnioskami dotyczącymi udzielenia absolutorium Zarządowi.</li>
-							<li>Występowanie z wnioskiem o zwołanie nadzwyczajnego Walnego Zebrania Członków.</li>
-						</ol>
-					</div>
-				</div>
-			</section>
-
-			<!-- ROZDZIAŁ VI -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ VI — Majątek Towarzystwa
-				</h2>
-
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 32</h3>
-
-						<p class="text-gray-700 mb-3">Majątek Towarzystwa stanowią nieruchomości, ruchomości, gotówka i papiery wartościowe.</p>
-
-						<p class="text-gray-700 font-medium mt-4 mb-2">Źródła przychodów Towarzystwa:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Składki członkowskie.</li>
-							<li>Darowizny, zapisy i spadki.</li>
-							<li>Ofiarność publiczna.</li>
-							<li>Dochody z działalności gospodarczej.</li>
-						</ol>
-						<p class="text-gray-700 mt-3">Całość dochodów przeznaczana jest na realizację celów statutowych Towarzystwa.</p>
-
-						<p class="text-gray-700 font-medium mt-4 mb-2">Zabrania się:</p>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Udzielania pożyczek lub zabezpieczania zobowiązań majątkiem Towarzystwa w stosunku do jego członków, członków organów lub pracowników oraz osób, z którymi pracownicy pozostają w związku małżeńskim albo w stosunku pokrewieństwa lub powinowactwa w linii prostej, pokrewieństwa lub powinowactwa w linii bocznej do drugiego stopnia albo są związani z tytułu przysposobienia, opieki lub kurateli, zwanych dalej &bdquo;osobami bliskimi&rdquo;.</li>
-							<li>Przekazywania majątku Towarzystwa na rzecz jego członków, członków organów lub pracowników oraz ich osób bliskich, na zasadach innych niż w stosunku do osób trzecich, w szczególności jeżeli przekazanie to następuje bezpłatnie lub na preferencyjnych warunkach.</li>
-							<li>Wykorzystywania majątku na rzecz członków, członków organów lub pracowników oraz ich osób bliskich na zasadach innych niż w stosunku do osób trzecich, chyba że to wykorzystanie bezpośrednio wynika ze statutowego celu Towarzystwa.</li>
-							<li>Zakupu na szczególnych zasadach towarów lub usług od podmiotów, w których uczestniczą członkowie Towarzystwa, członkowie jego organów lub pracownicy oraz ich osoby bliskie.</li>
-						</ol>
-
-						<p class="text-gray-700 mt-4">
-							Zarząd zarządza majątkiem Towarzystwa. Dokumenty dotyczące zobowiązań majątkowych wymagają podpisu przewodniczącego lub wiceprzewodniczącego Zarządu oraz skarbnika.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<!-- ROZDZIAŁ VII -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-primary-200">
-					ROZDZIAŁ VII — Postanowienia końcowe
-				</h2>
-
-				<div class="space-y-6">
-					<div>
-						<h3 class="text-lg font-semibold text-primary-700 mb-3">§ 33</h3>
-						<ol class="list-decimal list-inside space-y-2 text-gray-700 leading-relaxed">
-							<li>Zmiana Statutu wymaga uchwały Walnego Zebrania Członków podjętej większością 2/3 głosów przy obecności co najmniej 50% uprawnionych do głosowania.</li>
-							<li>Podjęcie uchwały o rozwiązaniu Towarzystwa wymaga większości 2/3 głosów przy obecności co najmniej 50% uprawnionych do głosowania.</li>
-							<li>Likwidację Towarzystwa przeprowadza Komisja Likwidacyjna powołana przez Walne Zebranie Członków.</li>
-							<li>Majątek zlikwidowanego Towarzystwa przekazuje się organizacjom działającym na rzecz osób niepełnosprawnych, wskazanym w uchwale Walnego Zebrania Członków o rozwiązaniu Towarzystwa.</li>
-						</ol>
-					</div>
-				</div>
-			</section>
-
-			<!-- Informacje prawne -->
-			<section class="card p-8">
-				<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Informacje prawne</h2>
-
-				<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-					<div class="border-t-4 border-primary-500 pt-6">
-						<h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-							<svg class="w-5 h-5 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-							</svg>
-							Rejestracja
-						</h3>
-						<ul class="space-y-2 text-gray-700">
-							<li><strong>KRS:</strong> 0000120586</li>
-							<li><strong>Sąd rejestrowy:</strong> Sąd Rejonowy w Bydgoszczy</li>
-							<li><strong>Data rejestracji:</strong> 28 marca 1995</li>
-						</ul>
-					</div>
-
-					<div class="border-t-4 border-primary-500 pt-6">
-						<h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-							<svg class="w-5 h-5 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-							</svg>
-							Dokumenty publiczne
-						</h3>
-						<ul class="space-y-2">
-							<li><a href="/towarzystwo/sprawozdania-opp/" class="text-primary-600 hover:text-primary-700 transition-colors">Sprawozdania OPP</a></li>
-							<li><a href="/oferta/dokumenty-rozliczeniowe/" class="text-primary-600 hover:text-primary-700 transition-colors">Dokumenty finansowe</a></li>
-							<li><a href="/towarzystwo/druki-do-pobrania/" class="text-primary-600 hover:text-primary-700 transition-colors">Druki i formularze</a></li>
-							<li><a href="/towarzystwo/zarzad/" class="text-primary-600 hover:text-primary-700 transition-colors">Informacje o zarządzie</a></li>
-						</ul>
-					</div>
-				</div>
-
-				<div class="mt-8 pt-6 border-t border-gray-200 text-center">
-					<p class="text-sm text-gray-500">
-						Statut uchwalony dnia 18 października 2007 roku w Bydgoszczy.
-					</p>
-				</div>
-			</section>
+					)}
+				</section>
+			))}
 
 			<!-- Kontakt -->
 			<section class="bg-gray-50 rounded-2xl p-8">
