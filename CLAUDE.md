@@ -182,7 +182,7 @@ Kolekcja `aktualnosci` — pliki MDX w `src/content/aktualnosci/`.
 
 #### LocationsMap.astro
 - Mapa Leaflet z 2 lokalizacjami:
-  - **Siedziba**: ul. Gdańska 173-175, Bydgoszcz (53.140474, 18.018722)
+  - **Siedziba**: ul. Gdańska 173-175, Bydgoszcz (53.160863, 18.038360)
   - **Miejsce zajęć**: Jarużyn, ul. Kolonia 33 (53.202965, 18.131769)
 - Dynamiczne ładowanie Leaflet CSS/JS (nie blokuje renderowania)
 - Noscript fallback z adresami tekstowymi
