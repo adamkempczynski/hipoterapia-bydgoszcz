@@ -210,7 +210,7 @@ Wyprzedź pytania klientów:
   **O:** Tak, wymagamy skierowania od lekarza potwierdzającego brak przeciwwskazań.
 
 - **P:** Ile kosztują zajęcia?
-  **O:** 52-60 zł za 0,5h. Szczegóły: nowa.hipoterapia.bydgoszcz.pl/oferta/
+  **O:** 60-70 zł za 0,5h. Szczegóły: nowa.hipoterapia.bydgoszcz.pl/oferta/
 
 ---
 
