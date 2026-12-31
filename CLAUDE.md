@@ -70,7 +70,6 @@ src/
 │   │   ├── kadra.astro              # Kadra / zespół
 │   │   ├── konie.astro              # Konie terapeutyczne
 │   │   ├── regulamin.astro          # Regulamin
-│   │   ├── dokumenty-rozliczeniowe.astro  # Dokumenty finansowe
 │   │   └── wolontariusze.astro      # Informacje dla wolontariuszy
 │   │
 │   ├── o-hipoterapii/
