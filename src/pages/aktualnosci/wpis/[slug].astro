@@ -81,7 +81,7 @@ const shareTitle = post.data.title;
 
     <!-- Social Share Buttons -->
     <div class="share-section">
-      <h3 class="share-title">Udostępnij artykuł:</h3>
+      <h2 class="share-title">Udostępnij artykuł:</h2>
       <div class="share-buttons">
         <a
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
@@ -181,14 +181,12 @@ const shareTitle = post.data.title;
   }
 
   .category-badge {
-    background-color: #a3c853;
-    color: white;
+    background-color: #dceee1;
+    color: #1a4d2e;
     padding: 0.4rem 1rem;
     border-radius: 9999px;
     font-size: 0.85rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
 
   .post-description {
@@ -198,7 +196,7 @@ const shareTitle = post.data.title;
     margin: 0;
     padding: 1.25rem 1.5rem;
     background-color: #f9fafb;
-    border-left: 4px solid #a3c853;
+    border-left: 4px solid #85c69a;
     border-radius: 6px;
     line-height: 1.7;
   }
@@ -212,7 +210,7 @@ const shareTitle = post.data.title;
 
   .post-content :global(h2) {
     color: #1f2937;
-    border-bottom: 3px solid #a3c853;
+    border-bottom: 3px solid #85c69a;
     padding-bottom: 0.75rem;
     margin-top: 2.5rem;
     margin-bottom: 1.5rem;
@@ -239,12 +237,12 @@ const shareTitle = post.data.title;
   }
 
   .post-content :global(strong) {
-    color: #356635;
+    color: #22613a;
     font-weight: 700;
   }
 
   .post-content :global(blockquote) {
-    border-left: 4px solid #a3c853;
+    border-left: 4px solid #85c69a;
     margin: 2rem 0;
     padding: 1.25rem 1.75rem;
     background-color: #f9fafb;
@@ -298,23 +296,24 @@ const shareTitle = post.data.title;
   }
 
   .back-to-archive {
-    background-color: #356635;
+    background-color: #2d7a47;
     color: white;
   }
 
   .back-to-archive:hover {
-    background-color: #2a4f2a;
+    background-color: #22613a;
     transform: translateX(-3px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
   }
 
   .category-link {
-    background-color: #a3c853;
-    color: white;
+    background-color: white;
+    color: #22613a;
+    border: 1px solid #85c69a;
   }
 
   .category-link:hover {
-    background-color: #8fb33f;
+    background-color: #f0f7f2;
     transform: translateX(3px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
   }
@@ -371,12 +370,12 @@ const shareTitle = post.data.title;
 
   /* Facebook - Brand Blue */
   .share-button.facebook {
-    background-color: #1877f2;
+    background-color: #0c63d4;
     color: white;
   }
 
   .share-button.facebook:hover {
-    background-color: #0c63d4;
+    background-color: #0a53b3;
   }
 
   /* Twitter/X - Black */
@@ -402,15 +401,16 @@ const shareTitle = post.data.title;
   /* Copy Link - Site Colors */
   .share-button.copy {
     background-color: var(--secondary-color);
-    color: white;
+    color: #111827;
   }
 
   .share-button.copy:hover {
-    background-color: #8fb33f;
+    background-color: #fbbf24;
   }
 
   .share-button.copy.copied {
     background-color: var(--primary-color);
+    color: white;
   }
 
   .icon-check.visible {
