@@ -4,8 +4,63 @@ import Gallery from '../../components/Gallery.astro';
 import PageHero from '../../components/PageHero.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
 
-// Current galleries displayed inline (2024-2025, already on the site)
+// Current galleries displayed inline (2024-2026, already on the site)
 const currentGalleries = [
+	{
+		title: "Biwak i wycieczka do ZOO 2026",
+		description: "Biwak w Jarużynie i wycieczka do Nowego ZOO w Poznaniu - 20-21.06.2026",
+		images: [
+			"/uploads/biwak_06_2026/biwak_2026_01.webp",
+			"/uploads/biwak_06_2026/biwak_2026_02.webp",
+			"/uploads/biwak_06_2026/biwak_2026_03.webp",
+			"/uploads/biwak_06_2026/biwak_2026_04.webp",
+			"/uploads/biwak_06_2026/biwak_2026_05.webp",
+			"/uploads/biwak_06_2026/biwak_2026_06.webp",
+			"/uploads/biwak_06_2026/biwak_2026_07.webp",
+			"/uploads/biwak_06_2026/biwak_2026_08.webp",
+			"/uploads/biwak_06_2026/biwak_2026_09.webp",
+			"/uploads/biwak_06_2026/biwak_2026_10.webp",
+			"/uploads/biwak_06_2026/biwak_2026_11.webp",
+			"/uploads/biwak_06_2026/biwak_2026_12.webp",
+			"/uploads/biwak_06_2026/biwak_2026_13.webp",
+			"/uploads/biwak_06_2026/biwak_2026_14.webp",
+			"/uploads/biwak_06_2026/biwak_2026_15.webp",
+			"/uploads/biwak_06_2026/biwak_2026_16.webp",
+			"/uploads/biwak_06_2026/biwak_2026_17.webp",
+			"/uploads/biwak_06_2026/biwak_2026_18.webp",
+			"/uploads/biwak_06_2026/biwak_2026_19.webp",
+			"/uploads/biwak_06_2026/biwak_2026_20.webp",
+		],
+		id: "biwak-2026",
+		postUrl: "/aktualnosci/wpis/biwak-zoo-poznan-2026/",
+	},
+	{
+		title: "Spływ kajakowy 2026",
+		description: "XX spływ kajakowy i piknik z STK „Bydgostia” - 24.05.2026",
+		images: [
+			"/uploads/splyw_2026/splyw_2026_01.webp",
+			"/uploads/splyw_2026/splyw_2026_02.webp",
+			"/uploads/splyw_2026/splyw_2026_03.webp",
+			"/uploads/splyw_2026/splyw_2026_04.webp",
+			"/uploads/splyw_2026/splyw_2026_05.webp",
+			"/uploads/splyw_2026/splyw_2026_06.webp",
+			"/uploads/splyw_2026/splyw_2026_08.webp",
+			"/uploads/splyw_2026/splyw_2026_09.webp",
+			"/uploads/splyw_2026/splyw_2026_10.webp",
+			"/uploads/splyw_2026/splyw_2026_11.webp",
+			"/uploads/splyw_2026/splyw_2026_12.webp",
+			"/uploads/splyw_2026/splyw_2026_13.webp",
+			"/uploads/splyw_2026/splyw_2026_14.webp",
+			"/uploads/splyw_2026/splyw_2026_15.webp",
+			"/uploads/splyw_2026/splyw_2026_16.webp",
+			"/uploads/splyw_2026/splyw_2026_17.webp",
+			"/uploads/splyw_2026/splyw_2026_18.webp",
+			"/uploads/splyw_2026/splyw_2026_19.webp",
+			"/uploads/splyw_2026/splyw_2026_20.webp",
+		],
+		id: "splyw-2026",
+		postUrl: "/aktualnosci/wpis/splyw-kajakowy-piknik-2026/",
+	},
 	{
 		title: "Zabawa Mikołajkowa 2025",
 		description: "Świąteczna zabawa mikołajkowa dla uczestników hipoterapii i ich rodzin.",
@@ -142,7 +197,7 @@ const totalArchivePhotos = archiveEvents.reduce((sum, e) => sum + e.photos, 0);
 			</div>
 		</div>
 
-		<!-- Current galleries (2024-2025) — displayed inline -->
+		<!-- Current galleries (2024-2026) — displayed inline -->
 		{currentGalleries.map((gallery, i) => (
 			<ScrollReveal animation="up" delay={i % 2 === 1 ? 150 : 0}>
 			<section class="mb-16">
@@ -221,7 +276,7 @@ const totalArchivePhotos = archiveEvents.reduce((sum, e) => sum + e.photos, 0);
 						<div class="text-primary-100 text-sm">Różnych wydarzeń</div>
 					</div>
 					<div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl">
-						<div class="text-2xl md:text-3xl font-bold mb-2 text-accent-300">1995&ndash;2025</div>
+						<div class="text-2xl md:text-3xl font-bold mb-2 text-accent-300">1995&ndash;2026</div>
 						<div class="text-primary-100 text-sm">30 lat historii</div>
 					</div>
 					<div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl">
