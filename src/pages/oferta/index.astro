@@ -33,12 +33,12 @@ import PageHero from '../../components/PageHero.astro';
 
 		<section class="pricing-section">
 			<h2>Cennik zajęć hipoterapeutycznych</h2>
-			<p class="pricing-note">Cennik obowiązujący od 1.03.2025 r.</p>
+			<p class="pricing-note">Cennik obowiązujący od 1.09.2026 r.</p>
 			<div class="pricing-grid">
 				<div class="price-card standard">
 					<div class="price-header">
 						<h3>Osoby niebędące członkami Towarzystwa</h3>
-						<div class="price">60 zł</div>
+						<div class="price">70 zł</div>
 					</div>
 					<div class="price-body">
 						<p>Za 0,5 godziny zajęć</p>
@@ -51,12 +51,12 @@ import PageHero from '../../components/PageHero.astro';
 				<div class="price-card premium">
 					<div class="price-header">
 						<h3>Aktywni członkowie Towarzystwa</h3>
-						<div class="price">52 zł</div>
+						<div class="price">60 zł</div>
 					</div>
 					<div class="price-body">
 						<p>Za 0,5 godziny zajęć dla członków którzy:</p>
 						<ul>
-							<li>regularnie opłacają składki</li>
+							<li>opłacają regularnie składki</li>
 							<li>uczestniczą w zebraniach BTHip „Myślęcinek"</li>
 						</ul>
 					</div>
@@ -65,16 +65,15 @@ import PageHero from '../../components/PageHero.astro';
 				<div class="price-card group">
 					<div class="price-header">
 						<h3>Członkowie Towarzystwa</h3>
-						<div class="price">57 zł</div>
+						<div class="price">65 zł</div>
 					</div>
 					<div class="price-body">
 						<p>Za 0,5 godziny zajęć dla członków Towarzystwa, którzy:</p>
 						<ul>
-							<li>korzystają z indywidualnie zbieranego 1% u nas</li>
-							<li>mają zajęcia finansowane z innych programów/źródeł (np. Fundacja, przedszkole)</li>
-							<li>są nieaktywnymi członkami Towarzystwa</li>
-							<li>nie płacą na bieżąco składek</li>
+							<li>korzystają z indywidualnie zbieranego 1,5% u nas</li>
+							<li>lub mają zajęcia finansowane z innych programów/źródeł (np. Fundacja, przedszkole)</li>
 						</ul>
+						<p class="price-extra">Stawka ta dotyczy również nieaktywnych członków Towarzystwa oraz niepłacących na bieżąco składek.</p>
 					</div>
 				</div>
 			</div>
@@ -313,6 +312,10 @@ import PageHero from '../../components/PageHero.astro';
 		color: #666;
 		margin-bottom: 1.5rem;
 		font-weight: 500;
+	}
+
+	.price-body .price-extra {
+		margin: 1.5rem 0 0;
 	}
 
 	.price-body ul {
