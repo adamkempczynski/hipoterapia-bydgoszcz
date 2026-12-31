@@ -12,23 +12,20 @@ import PageHero from '../../components/PageHero.astro';
 
 	<div class="protection-content">
 
-		<section class="download-section" style="background: #f0f9f4; border: 2px solid #2d7a47; border-radius: 12px; padding: 2rem; margin-bottom: 3rem; text-align: center;">
-			<h2 style="color: #2d7a47; border: none; margin-bottom: 1rem;">Dokumenty do pobrania</h2>
+		<section class="download-section" style="background: #f0f9f4; border: 2px solid #2d7a47; border-radius: 1rem; padding: 2rem; margin-bottom: 3rem; text-align: center;">
+			<h2 style="color: #22613a; border: none; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Dokumenty do pobrania</h2>
 			<p style="color: #555; margin-bottom: 1.5rem;">Oficjalne dokumenty standardów ochrony małoletnich Bydgoskiego Towarzystwa Hipoterapeutycznego „Myślęcinek":</p>
 			<div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
 				<a href="/uploads/druki/standardy/Standardy_ochrony_maloletnich-wersja_pelna.pdf" target="_blank" style="display: inline-block; background: #2d7a47; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Wersja pełna (PDF)</a>
 				<a href="/uploads/druki/standardy/Standardy_ochrony_maloletnich-wersja_skrocona.pdf" target="_blank" style="display: inline-block; background: white; color: #2d7a47; border: 2px solid #2d7a47; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Wersja skrócona (PDF)</a>
 			</div>
-			<p style="color: #999; font-size: 0.85rem; margin-top: 1rem;">Pliki PDF wymagają Adobe Acrobat Reader lub innego programu obsługującego format PDF.</p>
+			<p style="color: #6b7280; font-size: 0.85rem; margin-top: 1rem;">Pliki PDF wymagają Adobe Acrobat Reader lub innego programu obsługującego format PDF.</p>
 		</section>
 
 		<section class="principles-section">
 			<h2>Podstawowe zasady ochrony</h2>
 			<div class="principles-grid">
 				<div class="principle-card">
-					<div class="principle-icon">
-						
-					</div>
 					<h3>Zasada przejrzystości</h3>
 					<p>
 						Wszystkie działania z udziałem dzieci są prowadzone w sposób otwarty i przejrzysty.
@@ -37,9 +34,6 @@ import PageHero from '../../components/PageHero.astro';
 				</div>
 
 				<div class="principle-card">
-					<div class="principle-icon">
-						
-					</div>
 					<h3>Zasada szacunku</h3>
 					<p>
 						Traktujemy każde dziecko z pełnym szacunkiem, uwzględniając jego indywidualne potrzeby,
@@ -48,9 +42,6 @@ import PageHero from '../../components/PageHero.astro';
 				</div>
 
 				<div class="principle-card">
-					<div class="principle-icon">
-						
-					</div>
 					<h3>Zasada kompetencji</h3>
 					<p>
 						Wszyscy pracownicy i wolontariusze przechodzą odpowiednie szkolenia dotyczące
@@ -59,9 +50,6 @@ import PageHero from '../../components/PageHero.astro';
 				</div>
 
 				<div class="principle-card">
-					<div class="principle-icon">
-						
-					</div>
 					<h3>Zasada współpracy</h3>
 					<p>
 						Ściśle współpracujemy z rodzicami/opiekunami, informując ich o wszystkich
@@ -158,7 +146,7 @@ import PageHero from '../../components/PageHero.astro';
 						</li>
 						<li>
 							<strong>Dokumentacja:</strong>
-							Spisz szczegółowy raport z incydentu including data, miejsce, osoby zaangażowane
+							Spisz szczegółowy raport z incydentu, w tym data, miejsce, osoby zaangażowane
 						</li>
 						<li>
 							<strong>Zgłoszenie:</strong>
@@ -312,26 +300,26 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.principles-section h2 {
-		color: #dc3545;
-		font-size: 2rem;
-		margin-bottom: 2rem;
-		text-align: center;
-		border-bottom: 3px solid #dc3545;
+		color: #22613a;
+		font-size: 1.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid #fbbf24;
 		padding-bottom: 0.5rem;
 	}
 
 	.principles-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 		gap: 2rem;
 	}
 
 	.principle-card {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #dc3545;
+		border: 1px solid #dceee1;
 		text-align: center;
 		transition: transform 0.3s ease;
 	}
@@ -340,21 +328,9 @@ import PageHero from '../../components/PageHero.astro';
 		transform: translateY(-5px);
 	}
 
-	.principle-icon {
-		background: #dc3545;
-		color: white;
-		width: 60px;
-		height: 60px;
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin: 0 auto 1.5rem;
-		font-size: 1.5rem;
-	}
-
 	.principle-card h3 {
-		color: #dc3545;
+		font-weight: 700;
+		color: #22613a;
 		margin-bottom: 1rem;
 		font-size: 1.3rem;
 	}
@@ -368,11 +344,11 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.safety-protocols h2 {
-		color: #dc3545;
-		font-size: 2rem;
-		margin-bottom: 2rem;
-		text-align: center;
-		border-bottom: 3px solid #dc3545;
+		color: #22613a;
+		font-size: 1.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid #fbbf24;
 		padding-bottom: 0.5rem;
 	}
 
@@ -380,13 +356,14 @@ import PageHero from '../../components/PageHero.astro';
 		background: white;
 		padding: 2rem;
 		margin-bottom: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #dc3545;
+		border: 1px solid #dceee1;
 	}
 
 	.protocol-section h3 {
-		color: #dc3545;
+		font-weight: 700;
+		color: #22613a;
 		margin-bottom: 1rem;
 		font-size: 1.3rem;
 	}
@@ -405,35 +382,36 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.reporting-section h2 {
-		color: #dc3545;
-		font-size: 2rem;
-		margin-bottom: 2rem;
-		text-align: center;
-		border-bottom: 3px solid #dc3545;
+		color: #22613a;
+		font-size: 1.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid #fbbf24;
 		padding-bottom: 0.5rem;
 	}
 
 	.urgent-box {
 		background: linear-gradient(135deg, #fff3cd, #ffeaa7);
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		border: 2px solid #ffc107;
 		margin-bottom: 2rem;
 	}
 
 	.urgent-box h3 {
-		color: #856404;
+		font-weight: 700;
+		color: #664d03;
 		margin-bottom: 1rem;
 	}
 
 	.urgent-box p {
-		color: #856404;
+		color: #664d03;
 		margin-bottom: 1.5rem;
 	}
 
 	.emergency-contacts {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
 		gap: 1rem;
 	}
 
@@ -446,20 +424,15 @@ import PageHero from '../../components/PageHero.astro';
 		border-radius: 8px;
 	}
 
-	.emergency-contact i {
-		color: #dc3545;
-		font-size: 1.5rem;
-	}
-
 	.emergency-contact strong {
-		color: #856404;
+		color: #664d03;
 		display: block;
 		margin-bottom: 0.3rem;
 		font-size: 0.9rem;
 	}
 
 	.emergency-contact span {
-		color: #dc3545;
+		color: #b91c1c;
 		font-weight: bold;
 		font-size: 1.1rem;
 	}
@@ -467,13 +440,14 @@ import PageHero from '../../components/PageHero.astro';
 	.reporting-steps {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #dc3545;
+		border: 1px solid #dceee1;
 	}
 
 	.reporting-steps h3 {
-		color: #dc3545;
+		font-weight: 700;
+		color: #22613a;
 		margin-bottom: 1.5rem;
 		font-size: 1.3rem;
 	}
@@ -489,7 +463,7 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.reporting-steps strong {
-		color: #dc3545;
+		color: #22613a;
 	}
 
 	.contact-persons {
@@ -497,31 +471,31 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.contact-persons h2 {
-		color: #dc3545;
-		font-size: 2rem;
-		margin-bottom: 2rem;
-		text-align: center;
-		border-bottom: 3px solid #dc3545;
+		color: #22613a;
+		font-size: 1.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid #fbbf24;
 		padding-bottom: 0.5rem;
 	}
 
 	.contacts-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 		gap: 2rem;
 	}
 
 	.contact-card {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #dc3545;
+		border: 1px solid #dceee1;
 		text-align: center;
 	}
 
 	.contact-role {
-		color: #dc3545;
+		color: #22613a;
 		font-weight: bold;
 		font-size: 1.2rem;
 		margin-bottom: 1.5rem;
@@ -532,17 +506,13 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.contact-item {
+		overflow-wrap: anywhere;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
 		margin-bottom: 0.8rem;
 		color: #555;
-	}
-
-	.contact-item i {
-		color: #dc3545;
-		width: 20px;
 	}
 
 	.contact-availability {
@@ -556,30 +526,31 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.external-resources h2 {
-		color: #dc3545;
-		font-size: 2rem;
-		margin-bottom: 2rem;
-		text-align: center;
-		border-bottom: 3px solid #dc3545;
+		color: #22613a;
+		font-size: 1.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid #fbbf24;
 		padding-bottom: 0.5rem;
 	}
 
 	.resources-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 		gap: 2rem;
 	}
 
 	.resource-item {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #dc3545;
+		border: 1px solid #dceee1;
 	}
 
 	.resource-item h3 {
-		color: #dc3545;
+		font-weight: 700;
+		color: #22613a;
 		margin-bottom: 1rem;
 		font-size: 1.2rem;
 	}
@@ -590,7 +561,7 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.resource-link {
-		color: #007bff;
+		color: #22613a;
 		text-decoration: none;
 		font-weight: 500;
 	}
@@ -604,30 +575,31 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.training-section h2 {
-		color: #dc3545;
-		font-size: 2rem;
-		margin-bottom: 2rem;
-		text-align: center;
-		border-bottom: 3px solid #dc3545;
+		color: #22613a;
+		font-size: 1.5rem;
+		font-weight: 700;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid #fbbf24;
 		padding-bottom: 0.5rem;
 	}
 
 	.training-info {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
 		gap: 2rem;
 	}
 
 	.training-item {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #dc3545;
+		border: 1px solid #dceee1;
 	}
 
 	.training-item h3 {
-		color: #dc3545;
+		font-weight: 700;
+		color: #22613a;
 		margin-bottom: 1rem;
 		font-size: 1.3rem;
 	}
@@ -644,12 +616,13 @@ import PageHero from '../../components/PageHero.astro';
 	.policy-footer {
 		background: linear-gradient(135deg, #f8f9fa, #e9ecef);
 		padding: 3rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		margin-top: 3rem;
 	}
 
 	.policy-info h3 {
-		color: #dc3545;
+		font-weight: 700;
+		color: #22613a;
 		margin-bottom: 1.5rem;
 		text-align: center;
 		font-size: 1.5rem;
@@ -657,7 +630,7 @@ import PageHero from '../../components/PageHero.astro';
 
 	.document-details {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
 		gap: 1rem;
 		margin-bottom: 2rem;
 	}
@@ -668,11 +641,10 @@ import PageHero from '../../components/PageHero.astro';
 		background: white;
 		padding: 1rem;
 		border-radius: 8px;
-		border-left: 3px solid #dc3545;
 	}
 
 	.detail-item strong {
-		color: #dc3545;
+		color: #22613a;
 		margin-bottom: 0.3rem;
 		font-size: 0.9rem;
 	}

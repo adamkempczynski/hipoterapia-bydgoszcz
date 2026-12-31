@@ -5,7 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 
 <MainLayout
 	title="Polityka Prywatności - RODO"
-	description="Polityka prywatności i ochrony danych osobowych Bydgoskiego Towarzystwa Hipoterapii i Psychoterapii zgodnie z RODO."
+	description="Polityka prywatności i ochrony danych osobowych Bydgoskiego Towarzystwa Hipoterapeutycznego „Myślęcinek” zgodnie z RODO."
 >
 	<PageHero
 		title="Polityka Prywatności"
@@ -222,15 +222,17 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	h2 {
-		color: #16a34a;
-		font-size: 1.75rem;
+		color: #22613a;
+		font-weight: 700;
+		font-size: 1.5rem;
 		margin-bottom: 1rem;
 		padding-bottom: 0.5rem;
-		border-bottom: 2px solid #e5e7eb;
+		border-bottom: 2px solid #fbbf24;
 	}
 
 	h3 {
-		color: #15803d;
+		font-weight: 700;
+		color: #22613a;
 		font-size: 1.25rem;
 		margin-bottom: 0.75rem;
 	}
@@ -241,7 +243,7 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	a {
-		color: #16a34a;
+		color: #2d7a47;
 		text-decoration: none;
 		font-weight: 500;
 	}
@@ -264,7 +266,6 @@ import PageHero from '../../components/PageHero.astro';
 	.purpose-card {
 		background: white;
 		border: 1px solid #e5e7eb;
-		border-left: 4px solid #16a34a;
 		padding: 1.5rem;
 		margin-bottom: 1rem;
 		border-radius: 8px;
@@ -285,7 +286,7 @@ import PageHero from '../../components/PageHero.astro';
 
 	.rights-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
 		gap: 1rem;
 		margin: 2rem 0;
 	}
@@ -299,12 +300,12 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.right-card:hover {
-		border-color: #16a34a;
-		box-shadow: 0 2px 8px rgba(22, 163, 74, 0.1);
+		border-color: #2d7a47;
+		box-shadow: 0 2px 8px rgba(45, 122, 71, 0.1);
 	}
 
 	.right-card h3 {
-		color: #16a34a;
+		color: #2d7a47;
 		font-size: 1.125rem;
 		margin-bottom: 0.5rem;
 	}
@@ -316,7 +317,7 @@ import PageHero from '../../components/PageHero.astro';
 
 	.note {
 		background: #fef3c7;
-		border-left: 4px solid #f59e0b;
+		border: 1px solid #fde68a;
 		padding: 1rem 1.25rem;
 		margin: 1.5rem 0;
 		border-radius: 4px;
@@ -325,7 +326,7 @@ import PageHero from '../../components/PageHero.astro';
 
 	.contact-box {
 		background: #f0f9f4;
-		border: 1px solid #16a34a;
+		border: 1px solid #2d7a47;
 		padding: 1.5rem;
 		border-radius: 8px;
 		margin: 1.5rem 0;
@@ -348,8 +349,8 @@ import PageHero from '../../components/PageHero.astro';
 		display: inline-block;
 		padding: 0.875rem 1.75rem;
 		background: white;
-		color: #16a34a;
-		border: 2px solid #16a34a;
+		color: #2d7a47;
+		border: 2px solid #2d7a47;
 		border-radius: 8px;
 		font-weight: 600;
 		text-decoration: none;
@@ -357,17 +358,13 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.btn-back:hover {
-		background: #16a34a;
+		background: #2d7a47;
 		color: white;
 		transform: translateY(-2px);
-		box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+		box-shadow: 0 4px 12px rgba(45, 122, 71, 0.2);
 	}
 
 	@media (max-width: 768px) {
-		h2 {
-			font-size: 1.5rem;
-		}
-
 		.rights-grid {
 			grid-template-columns: 1fr;
 		}

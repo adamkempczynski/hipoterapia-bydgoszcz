@@ -108,7 +108,7 @@ import PageHero from '../../components/PageHero.astro';
 						Specjalistyczne zajęcia terapeutyczne z końmi dla osób z różnymi rodzajami
 						niepełnosprawności. Prowadzone przez certyfikowanych hipoterapeutów.
 					</p>
-					<a href="/oferta/hipoterapia" class="service-link">Dowiedz się więcej</a>
+					<a href="/o-hipoterapii/" class="service-link">Dowiedz się więcej</a>
 				</div>
 
 				<div class="service-item">
@@ -242,9 +242,10 @@ import PageHero from '../../components/PageHero.astro';
 
 	.pricing-section h2 {
 		text-align: center;
-		color: #2c5530;
+		color: #22613a;
 		margin-bottom: 1rem;
-		font-size: 2.5rem;
+		font-size: 1.875rem;
+		font-weight: 700;
 	}
 
 	.pricing-note {
@@ -257,14 +258,14 @@ import PageHero from '../../components/PageHero.astro';
 
 	.pricing-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 		gap: 2rem;
 		margin-bottom: 2rem;
 	}
 
 	.price-card {
 		background: white;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 		overflow: hidden;
 		transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -282,15 +283,23 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.standard .price-header {
-		background: linear-gradient(135deg, #4a7c59 0%, #2c5530 100%);
+		background: linear-gradient(135deg, #2d7a47 0%, #22613a 100%);
 	}
 
 	.premium .price-header {
-		background: linear-gradient(135deg, #d4942a 0%, #b8791f 100%);
+		background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
 	}
 
 	.group .price-header {
 		background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+	}
+
+	.price-header h3,
+	.membership-info h3,
+	.schedule-info h3,
+	.service-item h3,
+	.quick-schedule h3 {
+		font-weight: 700;
 	}
 
 	.price-header h3 {
@@ -334,7 +343,7 @@ import PageHero from '../../components/PageHero.astro';
 		content: '✓';
 		position: absolute;
 		left: 0;
-		color: #4a7c59;
+		color: #2d7a47;
 		font-weight: bold;
 	}
 
@@ -342,14 +351,14 @@ import PageHero from '../../components/PageHero.astro';
 	.schedule-info {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		margin-top: 2rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 	}
 
 	.membership-info h3,
 	.schedule-info h3 {
-		color: #2c5530;
+		color: #22613a;
 		margin-bottom: 1rem;
 		font-size: 1.3rem;
 	}
@@ -377,7 +386,7 @@ import PageHero from '../../components/PageHero.astro';
 		content: '•';
 		position: absolute;
 		left: 0;
-		color: #4a7c59;
+		color: #2d7a47;
 		font-weight: bold;
 	}
 
@@ -403,23 +412,24 @@ import PageHero from '../../components/PageHero.astro';
 
 	.services-overview h2 {
 		text-align: center;
-		color: #2c5530;
+		color: #22613a;
 		margin-bottom: 3rem;
-		font-size: 2.5rem;
+		font-size: 1.875rem;
+		font-weight: 700;
 	}
 
 	.services-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 		gap: 2rem;
 	}
 
 	.service-item {
 		background: white;
 		padding: 2rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-		border-left: 5px solid #4a7c59;
+		border: 1px solid #dceee1;
 		transition: transform 0.3s ease;
 	}
 
@@ -428,7 +438,7 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.service-item h3 {
-		color: #2c5530;
+		color: #22613a;
 		margin-bottom: 1rem;
 		font-size: 1.3rem;
 	}
@@ -449,34 +459,35 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.service-link {
-		color: #4a7c59;
+		color: #2d7a47;
 		text-decoration: none;
 		font-weight: 500;
 		transition: color 0.3s ease;
 	}
 
 	.service-link:hover {
-		color: #2c5530;
+		color: #22613a;
 		text-decoration: underline;
 	}
 
 	.contact-section {
 		background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 		padding: 3rem;
-		border-radius: 12px;
+		border-radius: 1rem;
 		text-align: center;
 	}
 
 	.contact-section h2 {
-		color: #2c5530;
+		color: #22613a;
 		margin-bottom: 1rem;
-		font-size: 2rem;
+		font-size: 1.875rem;
+		font-weight: 700;
 	}
 
 		.quick-schedule {
 			background: #ffffff;
 			border: 1px solid #e2e8f0;
-			border-radius: 12px;
+			border-radius: 1rem;
 			padding: 1.5rem 1.75rem;
 			max-width: 600px;
 			margin: 1.5rem auto 2rem;
@@ -488,7 +499,7 @@ import PageHero from '../../components/PageHero.astro';
 			margin-top: 0;
 			margin-bottom: 0.75rem;
 			font-size: 1.25rem;
-			color: #2c5530;
+			color: #22613a;
 		}
 
 		.quick-schedule .location {
@@ -518,10 +529,10 @@ import PageHero from '../../components/PageHero.astro';
 
 	.contact-info {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 		gap: 1rem;
 		margin: 2rem 0;
-		max-width: 600px;
+		max-width: 1040px;
 		margin-left: auto;
 		margin-right: auto;
 	}
@@ -537,13 +548,14 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.contact-item strong {
-		color: #2c5530;
+		color: #22613a;
 		font-size: 0.9rem;
 		margin-bottom: 0;
 	}
 
 	.contact-item span,
 	.contact-item a {
+		overflow-wrap: anywhere;
 		color: #555;
 		font-size: 1rem;
 		text-decoration: none;
@@ -551,20 +563,20 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.contact-item a {
-		color: #4a7c59;
+		color: #2d7a47;
 	}
 
 	.contact-item a:hover {
-		color: #2c5530;
+		color: #22613a;
 		text-decoration: underline;
 	}
 
 	.contact-button {
 		display: inline-block;
-		background: #4a7c59;
+		background: #2d7a47;
 		color: white;
 		padding: 1rem 2rem;
-		border-radius: 25px;
+		border-radius: 0.5rem;
 		text-decoration: none;
 		font-weight: 500;
 		transition: background 0.3s ease;
@@ -572,13 +584,31 @@ import PageHero from '../../components/PageHero.astro';
 	}
 
 	.contact-button:hover {
-		background: #2c5530;
+		background: #22613a;
 	}
 
 
 	@media (max-width: 768px) {
 		.offer-content {
 			padding: 1rem;
+		}
+
+		.lead {
+			font-size: 1.125rem;
+		}
+
+		.pricing-section h2,
+		.services-overview h2,
+		.contact-section h2 {
+			font-size: 1.5rem;
+		}
+
+		.contact-section {
+			padding: 1.5rem 1rem;
+		}
+
+		.contact-item a {
+			font-size: 0.875rem;
 		}
 
 		.pricing-grid {

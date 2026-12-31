@@ -23,262 +23,51 @@ const events = [
     breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Towarzystwo', href: '/towarzystwo/' }, { label: 'Kalendarium' }]}
   />
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <section class="calendar-overview">
-        <div class="calendar-grid">
-          <div class="recent-events">
-            <h2>Ostatnie wydarzenia</h2>
-
-            {events.map((event) => (
-              <a href={`/aktualnosci/wpis/${event.slug}/`} class="event-card">
-                <div class="event-date">
-                  <span class="day">{event.day}</span>
-                  <span class="month">{event.month}</span>
-                </div>
-                <div class="event-details">
-                  <h3>{event.title}</h3>
-                  {event.place && <p>{event.place}</p>}
-                </div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <section class="lg:col-span-2">
+        <h2 class="section-title">Ostatnie wydarzenia</h2>
+        <ul class="space-y-3">
+          {events.map((event) => (
+            <li>
+              <a href={`/aktualnosci/wpis/${event.slug}/`} class="flex items-center gap-4 sm:gap-6 bg-white rounded-xl border border-primary-100 p-4 hover:border-primary-400 hover:shadow-md transition">
+                <span class="w-24 sm:w-32 flex-shrink-0 text-primary-700">
+                  <span class="block text-xl font-bold leading-tight">{event.day}</span>
+                  <span class="block text-sm">{event.month}</span>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-lg font-semibold text-gray-900">{event.title}</span>
+                  {event.place && <span class="block text-gray-600">{event.place}</span>}
+                </span>
               </a>
-            ))}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/aktualnosci/" class="text-primary-600 font-medium hover:text-primary-800 transition-colors">Wszystkie aktualności</a>
+          <a href="/galeria/" class="text-primary-600 font-medium hover:text-primary-800 transition-colors">Zdjęcia z wydarzeń w galerii</a>
+        </p>
+      </section>
 
-            <p><a href="/aktualnosci/" class="gallery-link">Wszystkie aktualności</a></p>
-          </div>
-
-          <div class="regular-activities">
-            <h2>Godziny zajęć</h2>
-
-            <div class="activity-card">
-              <h3>Hipoterapia</h3>
-              <p><strong>Poniedziałek - Piątek:</strong> 15:30 - 19:00</p>
-              <p><strong>Sobota:</strong> 9:00 - 13:00</p>
-              <p class="location">Jarużyn, ul. Kolonia 33</p>
-            </div>
-          </div>
+      <section>
+        <h2 class="section-title">Godziny zajęć</h2>
+        <div class="card-warm p-6">
+          <h3 class="text-lg font-bold text-primary-800 mb-3">Hipoterapia</h3>
+          <p class="text-gray-700"><strong>Poniedziałek - Piątek:</strong> 15:30 - 19:00</p>
+          <p class="text-gray-700"><strong>Sobota:</strong> 9:00 - 13:00</p>
+          <p class="text-gray-600 mt-3">Jarużyn, ul. Kolonia 33</p>
         </div>
       </section>
+    </div>
 
-      <section class="event-registration">
-        <div class="registration-info">
-          <h2><i class="fas fa-clipboard-list"></i> Zapisy na wydarzenia</h2>
-          <p>Chcesz wziąć udział w naszych wydarzeniach? Skontaktuj się z nami!</p>
-
-          <div class="contact-methods">
-            <div class="contact-item">
-              <i class="fas fa-phone"></i>
-              <div>
-                <strong>Telefon:</strong>
-                <p>727-912-331</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <i class="fas fa-envelope"></i>
-              <div>
-                <strong>Email:</strong>
-                <p class="break-all">hipoterapia.bydgoszcz@poczta.onet.pl</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <div>
-                <strong>Biuro:</strong>
-                <p>ul. Gdańska 173-175, 85-674 Bydgoszcz</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="gallery-preview">
-        <h2>Wspomnienia z naszych wydarzeń</h2>
-        <p>Zobacz zdjęcia z naszych ostatnich wydarzeń w <a href="/galeria" class="gallery-link">galerii</a>.</p>
-      </section>
+    <section class="bg-gradient-to-br from-primary-50 via-white to-primary-50 rounded-2xl p-6 md:p-10 text-center">
+      <h2 class="font-display text-2xl font-bold text-primary-800 mb-3">Zapisy na wydarzenia</h2>
+      <p class="text-gray-600 mb-4">Chcesz wziąć udział w naszych wydarzeniach? Skontaktuj się z nami!</p>
+      <p class="text-gray-700 leading-loose">
+        Telefon: <a href="tel:+48727912331" class="text-primary-700 font-medium hover:underline">727-912-331</a><br />
+        E-mail: <a href="mailto:hipoterapia.bydgoszcz@poczta.onet.pl" class="text-primary-700 font-medium hover:underline">hipoterapia.bydgoszcz@poczta.onet.pl</a><br />
+        Biuro: ul. Gdańska 173-175, 85-674 Bydgoszcz
+      </p>
+    </section>
   </div>
 </MainLayout>
-
-<style>
-  .calendar-overview {
-    margin-bottom: 4rem;
-  }
-
-  .calendar-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 3rem;
-    margin-bottom: 3rem;
-  }
-
-  .recent-events h2,
-  .regular-activities h2 {
-    color: #2c5530;
-    border-bottom: 3px solid #4a7c59;
-    padding-bottom: 0.5rem;
-    margin-bottom: 2rem;
-    font-size: 1.8rem;
-  }
-
-  .event-card {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-left: 5px solid #4a7c59;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .event-date {
-    text-align: center;
-    background: #2c5530;
-    color: white;
-    padding: 0.75rem;
-    border-radius: 8px;
-    width: 130px;
-    flex-shrink: 0;
-  }
-
-  .event-date .day {
-    display: block;
-    font-size: 1.6rem;
-    font-weight: bold;
-    line-height: 1;
-  }
-
-  .event-date .month {
-    display: block;
-    font-size: 0.9rem;
-    opacity: 0.9;
-  }
-
-  .event-details {
-    flex: 1;
-  }
-
-  .event-details h3 {
-    color: #2c5530;
-    font-size: 1.2rem;
-  }
-
-  .event-details p {
-    color: #666;
-  }
-
-  .activity-card {
-    background: white;
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border-left: 4px solid #4a7c59;
-  }
-
-  .activity-card h3 {
-    color: #2c5530;
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-  }
-
-  .activity-card p {
-    margin-bottom: 0.5rem;
-    color: #555;
-  }
-
-  .location {
-    color: #666 !important;
-    font-style: italic;
-  }
-
-  .event-registration {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    padding: 3rem;
-    border-radius: 12px;
-    margin-bottom: 3rem;
-  }
-
-  .registration-info h2 {
-    color: #2c5530;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-
-  .registration-info > p {
-    text-align: center;
-    color: #666;
-    margin-bottom: 2rem;
-    font-size: 1.1rem;
-  }
-
-  .contact-methods {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    background: white;
-    padding: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-
-  .contact-item i {
-    color: #4a7c59;
-    font-size: 1.5rem;
-    width: 30px;
-    text-align: center;
-  }
-
-  .contact-item strong {
-    color: #2c5530;
-  }
-
-  .contact-item p {
-    margin: 0;
-    color: #555;
-  }
-
-  .gallery-preview {
-    text-align: center;
-  }
-
-  .gallery-preview h2 {
-    color: #2c5530;
-    border-bottom: 3px solid #4a7c59;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-    font-size: 1.8rem;
-    display: inline-block;
-  }
-
-  .gallery-link {
-    color: #4a7c59;
-    text-decoration: none;
-    font-weight: 500;
-  }
-
-  .gallery-link:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 768px) {
-    .calendar-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .event-date {
-      width: 105px;
-    }
-
-    .contact-methods {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

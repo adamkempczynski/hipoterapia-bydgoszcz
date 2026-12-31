@@ -16,6 +16,15 @@
 
   body {
     @apply font-sans antialiased;
+    overflow-wrap: break-word;
+  }
+}
+
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
   }
 }
 
@@ -26,7 +35,7 @@
   }
 
   .btn-primary {
-    @apply bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-400 shadow-lg hover:shadow-xl;
+    @apply bg-accent-500 text-gray-900 hover:bg-accent-400 focus:ring-accent-600 shadow-lg hover:shadow-xl;
   }
 
   .btn-secondary {
@@ -66,6 +75,10 @@
   /* Section headings */
   .section-heading {
     @apply font-display text-3xl md:text-4xl font-bold text-gray-900;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-bold text-primary-700 pb-2 border-b-2 border-accent-400 mb-6;
   }
 
   /* Scroll reveal */

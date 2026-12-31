@@ -1,6 +1,20 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+
+const board = [
+	{ role: 'Prezes', name: 'Weronika Kiełtyka-Wydmuch' },
+	{ role: 'Wiceprezes', name: 'Ewa Ziętak', phone: '727-912-331' },
+	{ role: 'Wiceprezes', name: 'Rafał Orłowski' },
+	{ role: 'Skarbnik', name: 'Joanna Cywińska', phone: '727-912-332' },
+	{ role: 'Sekretarz', name: 'Monika Światowy' },
+];
+
+const commission = [
+	{ role: 'Przewodnicząca', name: 'Barbara Rettig' },
+	{ role: 'Członek', name: 'Joanna Zataj-Ross' },
+	{ role: 'Członek', name: 'Ryszard Kuryło' },
+];
 ---
 
 <MainLayout title="Zarząd Towarzystwa">
@@ -10,210 +24,43 @@ import PageHero from '../../components/PageHero.astro';
 		breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Towarzystwo', href: '/towarzystwo/' }, { label: 'Zarząd' }]}
 	/>
 
-	<div class="board-content">
-		<section class="board-section">
-			<h2>Zarząd Towarzystwa</h2>
-			<div class="board-grid">
-				<div class="board-member">
-					<div class="member-role">Prezes</div>
-					<h3>Weronika Kiełtyka-Wydmuch</h3>
-				</div>
-
-				<div class="board-member">
-					<div class="member-role">Wiceprezes</div>
-					<h3>Ewa Ziętak</h3>
-					<p>Tel: <a href="tel:+48727912331">727-912-331</a></p>
-				</div>
-
-				<div class="board-member">
-					<div class="member-role">Wiceprezes</div>
-					<h3>Rafał Orłowski</h3>
-				</div>
-
-				<div class="board-member">
-					<div class="member-role">Skarbnik</div>
-					<h3>Joanna Cywińska</h3>
-					<p>Tel: <a href="tel:+48727912332">727-912-332</a></p>
-				</div>
-
-				<div class="board-member">
-					<div class="member-role">Sekretarz</div>
-					<h3>Monika Światowy</h3>
-				</div>
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+		<section>
+			<h2 class="section-title">Skład zarządu</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+				{board.map((person) => (
+					<div class="card-warm p-6">
+						<p class="text-sm font-semibold text-primary-600 mb-1">{person.role}</p>
+						<h3 class="text-xl font-bold text-gray-900">{person.name}</h3>
+						{person.phone && <p class="text-gray-600 mt-2">Tel: <a href={`tel:+48${person.phone.replaceAll('-', '')}`} class="text-primary-700 font-medium hover:underline">{person.phone}</a></p>}
+					</div>
+				))}
 			</div>
 		</section>
 
-		<section class="commission-section">
-			<h2>Komisja Rewizyjna</h2>
-			<div class="commission-grid">
-				<div class="commission-member">
-					<div class="member-role">Przewodnicząca</div>
-					<h3>Barbara Rettig</h3>
-				</div>
-
-				<div class="commission-member">
-					<div class="member-role">Członek</div>
-					<h3>Joanna Zataj-Ross</h3>
-				</div>
-
-				<div class="commission-member">
-					<div class="member-role">Członek</div>
-					<h3>Ryszard Kuryło</h3>
-				</div>
+		<section>
+			<h2 class="section-title">Komisja Rewizyjna</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+				{commission.map((person) => (
+					<div class="card-warm p-6">
+						<p class="text-sm font-semibold text-primary-600 mb-1">{person.role}</p>
+						<h3 class="text-lg font-bold text-gray-900">{person.name}</h3>
+					</div>
+				))}
 			</div>
 		</section>
 
-		<section class="team-section">
-			<div class="tribute-section">
-				<h3>Pamięć</h3>
-				<p class="tribute">
-					Z wielkim szacunkiem wspominamy <strong>Emilię Skrzypczak</strong>,
-					wieloletnią wolontariuszkę i przyjaciółkę naszego Towarzystwa,
-					która odeszła od nas w 2020 roku. Jej zaangażowanie i serce
-					na zawsze pozostanie w naszej pamięci.
-				</p>
-			</div>
+		<section class="bg-accent-50 border border-accent-200 rounded-2xl p-6 md:p-8">
+			<h2 class="text-lg font-bold text-accent-800 mb-3">Pamięć</h2>
+			<p class="text-gray-700 leading-relaxed">
+				Z wielkim szacunkiem wspominamy <strong>Emilię Skrzypczak</strong>, wieloletnią wolontariuszkę i przyjaciółkę naszego Towarzystwa, która odeszła od nas w 2020 roku. Jej zaangażowanie i serce na zawsze pozostanie w naszej pamięci.
+			</p>
 		</section>
 
-		<section class="contact-section">
-			<h2>Kontakt z zarządem</h2>
-			<div class="contact-info">
-				<p>
-					Jeśli masz pytania do zarządu lub chcesz nawiązać współpracę,
-					skontaktuj się z nami:
-				</p>
-				<a href="/kontakt/" class="contact-button">Skontaktuj się</a>
-			</div>
+		<section class="bg-gradient-to-br from-primary-50 via-white to-primary-50 rounded-2xl p-6 md:p-10 text-center">
+			<h2 class="font-display text-2xl font-bold text-primary-800 mb-3">Kontakt z zarządem</h2>
+			<p class="text-gray-600 mb-6">Jeśli masz pytania do zarządu lub chcesz nawiązać współpracę, skontaktuj się z nami:</p>
+			<a href="/kontakt/" class="btn btn-primary btn-lg">Skontaktuj się</a>
 		</section>
 	</div>
 </MainLayout>
-
-<style>
-	.board-content {
-		max-width: 900px;
-		margin: 0 auto;
-	}
-
-	.board-section h2,
-	.commission-section h2,
-	.contact-section h2 {
-		color: var(--primary-color);
-		margin-bottom: 2rem;
-		padding-bottom: 0.5rem;
-		border-bottom: 2px solid var(--secondary-color);
-	}
-
-	.board-grid,
-	.commission-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
-		margin-bottom: 3rem;
-	}
-
-	@media (min-width: 768px) {
-		.board-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-		.commission-grid {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-
-	.board-member,
-	.commission-member {
-		background: white;
-		padding: 1.5rem;
-		border-radius: 8px;
-		box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-		transition: transform 0.3s ease, box-shadow 0.3s ease;
-	}
-
-	.board-member:hover,
-	.commission-member:hover {
-		transform: translateY(-5px);
-		box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-	}
-
-	.member-role {
-		display: inline-block;
-		background: var(--secondary-color);
-		color: white;
-		padding: 0.3rem 0.8rem;
-		border-radius: 15px;
-		font-size: 0.85rem;
-		font-weight: 600;
-		margin-bottom: 1rem;
-	}
-
-	.board-member h3,
-	.commission-member h3 {
-		color: var(--primary-color);
-		margin-bottom: 0.5rem;
-		font-size: 1.2rem;
-	}
-
-	.board-member p,
-	.commission-member p {
-		margin: 0;
-		line-height: 1.6;
-		color: var(--text-color);
-	}
-
-	.team-section {
-		margin: 3rem 0;
-	}
-
-	.tribute-section {
-		background: #fff3e0;
-		padding: 1.5rem;
-		border-radius: 8px;
-		margin-bottom: 2rem;
-		border-left: 4px solid #ff9800;
-	}
-
-	.tribute-section h3 {
-		color: #e65100;
-		margin-bottom: 1rem;
-	}
-
-	.tribute {
-		line-height: 1.8;
-		color: #5d4037;
-		font-style: italic;
-		margin: 0;
-	}
-
-	.contact-section {
-		margin-top: 3rem;
-	}
-
-	.contact-info {
-		background: white;
-		padding: 2rem;
-		border-radius: 8px;
-		box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-		text-align: center;
-	}
-
-	.contact-info p {
-		margin-bottom: 1.5rem;
-		line-height: 1.8;
-	}
-
-	.contact-button {
-		display: inline-block;
-		background: var(--primary-color);
-		color: white;
-		padding: 0.75rem 2rem;
-		border-radius: 4px;
-		text-decoration: none;
-		font-weight: 600;
-		transition: background 0.3s ease, transform 0.3s ease;
-	}
-
-	.contact-button:hover {
-		background: var(--secondary-color);
-		transform: translateY(-2px);
-	}
-</style>
