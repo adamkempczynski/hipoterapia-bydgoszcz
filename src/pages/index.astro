@@ -22,6 +22,14 @@ const categoryColors: Record<string, { bg: string; text: string }> = {
 	'programy-dotacyjne': { bg: 'bg-secondary-100', text: 'text-secondary-800' },
 };
 
+const categoryNames: Record<string, string> = {
+	'biwaki-wycieczki': 'Biwaki i wycieczki',
+	'wydarzenia-sportowe': 'Wydarzenia sportowe',
+	'zebrania-organizacyjne': 'Zebrania i sprawy organizacyjne',
+	'wydarzenia-spoleczne': 'Wydarzenia społeczne',
+	'programy-dotacyjne': 'Programy dotacyjne',
+};
+
 function getCategoryStyle(category?: string) {
 	if (!category) return { bg: 'bg-primary-100', text: 'text-primary-800' };
 	return categoryColors[category] || { bg: 'bg-primary-100', text: 'text-primary-800' };
@@ -221,7 +229,7 @@ function getCategoryStyle(category?: string) {
 						</h2>
 						<p class="text-gray-600">Poznaj najnowsze wydarzenia z naszego ośrodka</p>
 					</div>
-					<a href="/aktualnosci/" class="btn bg-primary-600 hover:bg-primary-700 text-white inline-flex items-center rounded-xl">
+					<a href="/aktualnosci/" class="btn btn-md bg-primary-600 hover:bg-primary-700 text-white rounded-xl whitespace-nowrap">
 						Wszystkie aktualności
 						<svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -263,7 +271,7 @@ function getCategoryStyle(category?: string) {
 										const style = getCategoryStyle(sortedPosts[0].data.category);
 										return (
 											<span class:list={['inline-block px-3 py-1 text-sm font-medium rounded-full mb-4', style.bg, style.text]}>
-												{sortedPosts[0].data.category}
+												{categoryNames[sortedPosts[0].data.category]}
 											</span>
 										);
 									})()}
@@ -331,7 +339,7 @@ function getCategoryStyle(category?: string) {
 								<div class="mb-4">
 									{post.data.category && (
 										<span class:list={['inline-block px-3 py-1 text-sm font-medium rounded-full mb-3', getCategoryStyle(post.data.category).bg, getCategoryStyle(post.data.category).text]}>
-											{post.data.category}
+											{categoryNames[post.data.category]}
 										</span>
 									)}
 									<h3 class="text-xl font-semibold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
