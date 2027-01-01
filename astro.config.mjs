@@ -10,6 +10,8 @@ export default defineConfig({
     mdx(),
     tailwind(),
     sitemap({
+      // Panele do dodawania aktualności nie są dla wyszukiwarek
+      filter: (strona) => !/\/(admin|panel)\//.test(strona),
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),

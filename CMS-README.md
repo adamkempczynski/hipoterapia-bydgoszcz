@@ -1,5 +1,7 @@
 # Decap CMS - Technical Documentation
 
+> Dotyczy zapasowego panelu `/admin/`. Na co dzień używany jest własny panel `/panel/` - opis w [CMS-INSTRUKCJA.md](CMS-INSTRUKCJA.md). Wpisy są teraz plikami `.md`, nie `.mdx`.
+
 ## Quick Start
 
 ### Local Development

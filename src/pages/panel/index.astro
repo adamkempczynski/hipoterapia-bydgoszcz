@@ -1,0 +1,195 @@
+---
+// Prosty panel do dodawania i poprawiania aktualności. Logika: src/panel/.
+import { KATEGORIE } from '../../lib/kategorie';
+import '../../panel/panel.css';
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Panel aktualności - Hipoterapia Bydgoszcz</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="naglowek">
+      <div class="srodek">
+        <strong><img src="/uploads/logos/logo_bw.webp" alt="" width="40" height="40" /> Panel aktualności</strong>
+        <nav>
+          <a href="/panel/instrukcja/" target="_blank">Instrukcja</a>
+          <a href="/" target="_blank">Zobacz stronę</a>
+          <button type="button" id="wyloguj" class="jak-link" hidden>Wyloguj się</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="srodek">
+      <p id="ladowanie">Wczytuję...</p>
+      <noscript><p>Panel wymaga włączonej obsługi JavaScript w przeglądarce.</p></noscript>
+
+      <!-- Logowanie -->
+      <section id="ekran-logowanie" class="karta waska" hidden>
+        <h1>Zaloguj się</h1>
+        <p class="wazne" data-info hidden></p>
+        <form id="form-logowanie">
+          <label for="email">Adres e-mail</label>
+          <input id="email" type="email" autocomplete="username" required />
+          <label for="haslo">Hasło</label>
+          <input id="haslo" type="password" autocomplete="current-password" required />
+          <label class="wiersz"><input type="checkbox" data-pokaz-haslo="haslo" /> Pokaż hasło</label>
+          <p class="blad" role="alert" hidden></p>
+          <button class="glowny">Zaloguj się</button>
+        </form>
+        <button type="button" class="jak-link" id="zapomniane">Nie pamiętam hasła</button>
+      </section>
+
+      <section id="ekran-zapomniane" class="karta waska" hidden>
+        <h1>Nowe hasło</h1>
+        <p>Wpisz swój adres e-mail. Wyślemy na niego link do ustawienia nowego hasła.</p>
+        <form id="form-zapomniane">
+          <label for="email-zapomniane">Adres e-mail</label>
+          <input id="email-zapomniane" type="email" autocomplete="username" required />
+          <p class="blad" role="alert" hidden></p>
+          <button class="glowny">Wyślij link</button>
+        </form>
+        <p class="wazne" id="link-wyslany" role="status" hidden>
+          Wiadomość wysłana. Otwórz pocztę i kliknij link w e-mailu (wiadomość jest po angielsku). Jeśli jej nie ma, zajrzyj do folderu Spam.
+        </p>
+        <button type="button" class="jak-link" data-do-logowania>Wróć do logowania</button>
+      </section>
+
+      <section id="ekran-nowe-haslo" class="karta waska" hidden>
+        <h1>Ustaw swoje hasło</h1>
+        <p>Wymyśl hasło do panelu, co najmniej 10 znaków. Zapisz je w bezpiecznym miejscu.</p>
+        <form id="form-nowe-haslo">
+          <label for="nowe-haslo">Nowe hasło</label>
+          <input id="nowe-haslo" type="text" autocomplete="new-password" minlength="10" required autocapitalize="off" spellcheck="false" />
+          <p class="blad" role="alert" hidden></p>
+          <button class="glowny">Zapisz hasło i wejdź do panelu</button>
+        </form>
+      </section>
+
+      <!-- Lista wpisów -->
+      <section id="ekran-lista" hidden>
+        <button type="button" class="glowny duzy" id="nowy">+ Dodaj nowy wpis</button>
+        <div class="karta">
+          <h1>Wpisy na stronie</h1>
+          <p class="podpowiedz">Kliknij wpis, aby go poprawić lub usunąć.</p>
+          <label for="szukaj" class="ukryte">Szukaj wpisu</label>
+          <input id="szukaj" type="search" placeholder="Szukaj po tytule lub roku" />
+          <ul id="lista" class="lista"></ul>
+          <p id="lista-pusta" hidden>Nie ma takiego wpisu.</p>
+          <button type="button" class="zwykly" id="wiecej" hidden>Pokaż starsze</button>
+        </div>
+      </section>
+
+      <!-- Formularz wpisu -->
+      <section id="ekran-formularz" hidden>
+        <button type="button" class="jak-link" id="wroc">← Wróć do listy bez zapisywania</button>
+        <h1 id="formularz-naglowek"></h1>
+        <div id="szkic" class="wazne" hidden>
+          <p>Masz niedokończony wpis z poprzedniego razu. Chcesz do niego wrócić?</p>
+          <button type="button" class="zwykly" id="szkic-tak">Tak, wczytaj go</button>
+          <button type="button" class="jak-link" id="szkic-nie">Nie, zacznij od nowa</button>
+        </div>
+        <form id="form-wpis" novalidate>
+          <div class="karta pole">
+            <label for="tytul"><span class="numer">1</span> Tytuł</label>
+            <input id="tytul" type="text" maxlength="120" autocomplete="off" aria-describedby="tytul-blad" />
+            <p class="blad" id="tytul-blad" role="alert" hidden></p>
+          </div>
+
+          <div class="karta pole">
+            <label for="data"><span class="numer">2</span> Data</label>
+            <p class="podpowiedz">Dzisiejsza data jest już wpisana. Zmień ją tylko wtedy, gdy opisujesz wcześniejsze wydarzenie.</p>
+            <input id="data" type="date" aria-describedby="data-blad" />
+            <p class="blad" id="data-blad" role="alert" hidden></p>
+          </div>
+
+          <fieldset class="karta pole" id="kategoria">
+            <legend><span class="numer">3</span> Czego dotyczy wpis?</legend>
+            <div class="wybor">
+              {Object.entries(KATEGORIE).map(([klucz, { nazwa }]) => (
+                <label><input type="radio" name="kategoria" value={klucz} /> <span>{nazwa}</span></label>
+              ))}
+            </div>
+            <p class="blad" id="kategoria-blad" role="alert" hidden></p>
+          </fieldset>
+
+          <div class="karta pole">
+            <div class="etykieta"><span class="numer">4</span> Treść</div>
+            <p class="podpowiedz">Pisz jak w Wordzie. Możesz też wkleić tekst skopiowany z Worda.</p>
+            <div class="edytor">
+              <div class="pasek" id="pasek" role="toolbar" aria-label="Wygląd tekstu">
+                <button type="button" data-polecenie="cofnij">↶ Cofnij</button>
+                <button type="button" data-polecenie="pogrubienie"><b>Pogrubienie</b></button>
+                <button type="button" data-polecenie="kursywa"><i>Kursywa</i></button>
+                <button type="button" data-polecenie="srodtytul">Śródtytuł</button>
+                <button type="button" data-polecenie="punkty">• Lista</button>
+                <button type="button" data-polecenie="numery">1. Lista</button>
+              </div>
+              <div id="tresc" class="tresc"></div>
+            </div>
+            <p class="blad" id="tresc-blad" role="alert" hidden></p>
+          </div>
+
+          <div class="karta pole" id="pole-opis" hidden>
+            <label for="opis">Krótki opis na liście aktualności</label>
+            <p class="podpowiedz">Jedno zdanie widoczne pod tytułem na stronie głównej. Popraw je, jeśli zmieniasz treść.</p>
+            <textarea id="opis" rows="2"></textarea>
+          </div>
+
+          <div class="karta pole" id="pole-zdjecia">
+            <div class="etykieta"><span class="numer">5</span> Zdjęcia <small>(nie są konieczne)</small></div>
+            <p class="podpowiedz">Możesz zaznaczyć wiele zdjęć naraz. Dodawaj tylko takie, na których publikację jest zgoda osób ze zdjęcia lub ich opiekunów.</p>
+            <label class="wrzutnia" for="pliki">
+              <span class="zwykly">Wybierz zdjęcia</span>
+              <span class="podpowiedz">albo przeciągnij je tutaj</span>
+            </label>
+            <input id="pliki" type="file" accept="image/*" multiple class="ukryte" />
+            <p id="zdjecia-stan" role="status" hidden></p>
+            <p class="blad" id="zdjecia-blad" role="alert" hidden></p>
+            <ul id="zdjecia" class="zdjecia"></ul>
+          </div>
+
+          <p class="blad" id="zapis-blad" role="alert" hidden></p>
+          <div class="koniec">
+            <button class="glowny duzy" id="zapisz"></button>
+            <button type="button" class="usun" id="usun" hidden>Usuń ten wpis</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Po zapisaniu -->
+      <section id="ekran-wynik" class="karta waska" hidden>
+        <h1 id="wynik-naglowek" tabindex="-1"></h1>
+        <p id="wynik-tekst" role="status"></p>
+        <div class="postep" id="wynik-postep"><span></span></div>
+        <p><a id="wynik-link" class="glowny" target="_blank" hidden>Zobacz wpis na stronie</a></p>
+        <button type="button" class="zwykly" id="wynik-lista">Wróć do listy wpisów</button>
+      </section>
+    </main>
+
+    <dialog id="pytanie">
+      <h2></h2>
+      <p></p>
+      <div class="przyciski">
+        <button type="button" class="glowny" data-odp="tak"></button>
+        <button type="button" class="zwykly" data-odp="nie">Nie, wróć</button>
+      </div>
+    </dialog>
+
+    <dialog id="zapisywanie">
+      <h2>Zapisuję...</h2>
+      <p role="status"></p>
+      <div class="postep"><span></span></div>
+      <p class="podpowiedz">Nie zamykaj tej strony.</p>
+    </dialog>
+
+    <script>
+      import '../../panel/panel';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+---
+// Instrukcja dla osoby dodającej aktualności - do czytania na ekranie i do wydrukowania.
+import '../../panel/panel.css';
+const adres = new URL('/panel', Astro.site).href.replace('https://', '');
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Jak dodać aktualność - instrukcja</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="srodek instrukcja">
+      <h1>Jak dodać aktualność na stronę</h1>
+      <p>Adres panelu: <strong>{adres}</strong></p>
+
+      <h2>Pierwszy raz</h2>
+      <ol>
+        <li>Otwórz e-mail z zaproszeniem. Jest po angielsku - to normalne. Kliknij w nim jedyny link.</li>
+        <li>Wymyśl hasło, zapisz je w bezpiecznym miejscu i kliknij <b>Zapisz hasło i wejdź do panelu</b>.</li>
+      </ol>
+
+      <h2>Nowy wpis</h2>
+      <ol>
+        <li>Wejdź na adres panelu i zaloguj się swoim e-mailem i hasłem.</li>
+        <li>Kliknij duży zielony przycisk <b>+ Dodaj nowy wpis</b>.</li>
+        <li>Wypełnij po kolei pola od 1 do 5. Tekst możesz napisać na miejscu albo wkleić z Worda.</li>
+        <li>Zdjęcia zaznacz wszystkie naraz: kliknij pierwsze, przytrzymaj klawisz <b>Ctrl</b> i klikaj następne. Strzałkami pod zdjęciem zmienisz kolejność. Pierwsze zdjęcie jest główne.</li>
+        <li>Kliknij <b>Opublikuj na stronie</b>, a potem <b>Tak, opublikuj</b>.</li>
+        <li>Poczekaj 1-2 minuty na napis <b>Gotowe!</b> i kliknij <b>Zobacz wpis na stronie</b>.</li>
+      </ol>
+
+      <div class="obrazki">
+        <figure><img src="/panel/instrukcja-lista.webp" alt="Ekran z przyciskiem Dodaj nowy wpis i listą wpisów" /><figcaption>Początek: przycisk i lista wpisów</figcaption></figure>
+        <figure><img src="/panel/instrukcja-formularz.webp" alt="Formularz nowego wpisu z polami od 1 do 5" /><figcaption>Formularz nowego wpisu</figcaption></figure>
+      </div>
+
+      <h2>Poprawianie i usuwanie</h2>
+      <p>Na liście kliknij wpis. Popraw, co trzeba, i kliknij <b>Zapisz zmiany</b>. Na samym dole jest też przycisk <b>Usuń ten wpis</b>.</p>
+
+      <h2>Zanim opublikujesz</h2>
+      <ul>
+        <li>Dodawaj tylko zdjęcia, na których publikację jest zgoda osób ze zdjęcia lub ich opiekunów.</li>
+        <li>Nie podawaj nazwisk dzieci ani prywatnych numerów telefonu.</li>
+      </ul>
+
+      <h2>Gdy coś nie działa</h2>
+      <ul>
+        <li><b>Nie pamiętasz hasła?</b> Na ekranie logowania kliknij <b>Nie pamiętam hasła</b>. Przyjdzie e-mail z linkiem (po angielsku, czasem trafia do Spamu).</li>
+        <li><b>Okno zamknęło się w trakcie pisania?</b> Kliknij znowu <b>+ Dodaj nowy wpis</b> i wybierz <b>Tak, wczytaj go</b>. Tekst wróci, zdjęcia trzeba dodać ponownie.</li>
+        <li><b>Pojawił się czerwony napis?</b> Przeczytaj go, mówi, co poprawić. Niczego na stronie nie zepsujesz.</li>
+        <li><b>Dalej nie działa?</b> Skontaktuj się z administratorem strony: <span class="linia"></span></li>
+      </ul>
+      <p class="nie-drukuj"><button type="button" class="zwykly" onclick="print()">Wydrukuj</button></p>
+    </main>
+  </body>
+</html>

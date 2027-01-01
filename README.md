@@ -9,7 +9,7 @@ Strona internetowa **Bydgoskiego Towarzystwa Hipoterapeutycznego "Myślęcinek"*
 
 - [Astro 5](https://astro.build/) — generator stron statycznych
 - [Tailwind CSS 3](https://tailwindcss.com/) — stylowanie
-- [MDX](https://mdxjs.com/) — treści aktualności (Markdown + komponenty Astro)
+- Markdown — treści aktualności
 - [Decap CMS](https://decapcms.org/) — panel administracyjny do zarządzania treścią
 - [GLightbox](https://biati-digital.github.io/glightbox/) — lightbox do galerii zdjęć
 - [Leaflet](https://leafletjs.com/) — mapy interaktywne
@@ -47,7 +47,7 @@ Panel administracyjny: [localhost:4321/admin/](http://localhost:4321/admin/) (w 
 src/
 ├── assets/          # Obrazy optymalizowane przy buildzie (hero, itp.)
 ├── components/      # Komponenty Astro (Navigation, Footer, Gallery, LocationsMap, Breadcrumbs)
-├── content/         # Content Collections — aktualności w MDX + schemat Zod
+├── content/         # Content Collections — aktualności (.md) + schemat Zod
 ├── layouts/         # Layouty stron (MainLayout.astro)
 ├── pages/           # Routing oparty na plikach (30 stron)
 └── styles/          # Tailwind CSS (global.css)
@@ -63,12 +63,12 @@ Pełna dokumentacja architektury: [CLAUDE.md](CLAUDE.md)
 
 Aktualności można dodawać na dwa sposoby:
 
-1. **Przez panel CMS** (`/admin/`) — przyjazny interfejs, nie wymaga znajomości kodu
-2. **Ręcznie** — nowy plik `.mdx` w `src/content/aktualnosci/` z frontmatter
+1. **Przez panel** (`/panel/`) — prosty formularz, nie wymaga znajomości kodu (zapasowo: Decap CMS pod `/admin/`)
+2. **Ręcznie** — nowy plik `.md` w `src/content/aktualnosci/` z frontmatter
 
 Dokumentacja CMS:
 - [CMS-README.md](CMS-README.md) — dokumentacja techniczna
-- [CMS-INSTRUKCJA.md](CMS-INSTRUKCJA.md) — instrukcja obsługi dla redaktorów
+- [CMS-INSTRUKCJA.md](CMS-INSTRUKCJA.md) — panele i konta, dla administratora
 
 ## Konfiguracja
 

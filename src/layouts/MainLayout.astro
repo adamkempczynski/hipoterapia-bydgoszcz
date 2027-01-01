@@ -80,36 +80,10 @@ const ogImageUrl = ogImage || defaultOgImage;
 			});
 		</script>
 
-		<!-- Netlify Identity Widget for CMS authentication -->
-		<script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+		<!-- Linki z e-maili (zaproszenie, nowe hasło) prowadzą na stronę główną - przekazujemy je do panelu -->
 		<script is:inline>
-			if (window.netlifyIdentity) {
-				window.netlifyIdentity.on("init", user => {
-					if (!user) {
-						window.netlifyIdentity.on("login", () => {
-							document.location.href = "/admin/";
-						});
-					}
-				});
-
-				// Handle invite and recovery tokens from URL hash
-				window.netlifyIdentity.on("init", user => {
-					const hash = window.location.hash;
-					if (hash && (hash.includes('invite_token=') || hash.includes('recovery_token='))) {
-						window.netlifyIdentity.open();
-					}
-				});
-
-				// Redirect to admin after signup/recovery
-				window.netlifyIdentity.on("signup", () => {
-					window.netlifyIdentity.close();
-					document.location.href = "/admin/";
-				});
-
-				window.netlifyIdentity.on("passwordRecovery", () => {
-					window.netlifyIdentity.close();
-					document.location.href = "/admin/";
-				});
+			if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+				location.replace('/panel/' + location.hash);
 			}
 		</script>
 	</body>

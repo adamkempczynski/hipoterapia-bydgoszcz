@@ -15,13 +15,14 @@ Strona internetowa **Bydgoskiego Towarzystwa Hipoterapeutycznego "Myślęcinek"*
 | Technologia | Rola | Konfiguracja |
 |---|---|---|
 | **Astro 5.x** | Generator stron statycznych | `astro.config.mjs` |
-| **MDX** | Treści aktualności (Markdown + komponenty) | `@astrojs/mdx` |
+| **Markdown** | Treści aktualności (`.md`) | `src/content/config.ts` |
 | **Tailwind CSS 3.x** | System stylowania | `tailwind.config.mjs` |
 | **TypeScript** | Typy w konfiguracji i komponentach | `tsconfig.json` |
 | **GLightbox** | Lightbox do galerii zdjęć | CDN w `MainLayout.astro` |
 | **Leaflet** | Mapy interaktywne (OpenStreetMap) | Dynamicznie w `LocationsMap.astro` |
-| **Decap CMS** | Panel administracyjny do treści | `public/admin/config.yml` |
-| **Netlify Identity** | Autentykacja użytkowników CMS | Widget w `MainLayout.astro` |
+| **Panel aktualności** | Własny, prosty panel do dodawania wpisów (`/panel/`) | `src/panel/` |
+| **Decap CMS** | Zapasowy panel dla administratora (`/admin/`) | `public/admin/config.yml` |
+| **Netlify Identity + Git Gateway** | Logowanie do obu paneli i zapis do repozytorium | `src/panel/konto.ts`, `src/panel/repo.ts` |
 
 ## Development Commands
 
@@ -50,10 +51,23 @@ src/
 │   ├── Footer.astro                 # Stopka — 3 kolumny: o nas, kontakt, szybkie linki
 │   ├── Gallery.astro                # Galeria zdjęć — siatka + GLightbox + skeleton loader
 │   ├── LocationsMap.astro           # Mapa Leaflet — 2 lokalizacje (siedziba + Jarużyn)
+│   ├── WpisNaLiscie.astro           # Jeden wpis na listach aktualności
 │   └── Breadcrumbs.astro            # Okruszki nawigacyjne + schema.org BreadcrumbList
 │
+├── lib/
+│   ├── kategorie.ts                 # JEDYNA lista kategorii (nazwy i kolory)
+│   └── aktualnosci.ts               # Pobieranie i sortowanie wpisów, daty, zajawki, okładki
+│
+├── panel/                           # Kod panelu /panel/ (działa w przeglądarce)
+│   ├── panel.ts                     # Ekrany: logowanie, lista, formularz, zapis
+│   ├── edytor.ts                    # Pole treści jak w Wordzie (ProseMirror → Markdown)
+│   ├── zdjecia.ts                   # Zmniejszanie zdjęć i usuwanie danych ukrytych
+│   ├── wpis.ts                      # Plik .md ↔ pola formularza, nazwy plików
+│   ├── repo.ts                      # Zapis commitów przez Git Gateway
+│   └── konto.ts                     # Logowanie przez Netlify Identity
+│
 ├── content/                         # Content Collections (Astro)
-│   ├── aktualnosci/                 # ~37 plików MDX z aktualnościami
+│   ├── aktualnosci/                 # 177 plików .md z aktualnościami
 │   └── config.ts                    # Schemat Zod dla kolekcji
 │
 ├── layouts/
@@ -85,7 +99,7 @@ src/
 │   │       └── [category].astro     # Filtr po kategorii
 │   │
 │   ├── galeria/
-│   │   └── index.astro              # Galerie zdjęć z wielu wydarzeń
+│   │   └── index.astro              # Powstaje sama z wpisów, które mają min. 2 zdjęcia
 │   │
 │   ├── towarzystwo/
 │   │   ├── index.astro              # Przegląd organizacji — misja, historia, wartości
@@ -112,8 +126,13 @@ src/
 │   ├── standardy-ochrony-maloletnich/
 │   │   └── index.astro              # Standardy ochrony małoletnich
 │   │
+│   ├── panel/
+│   │   ├── index.astro              # Panel aktualności
+│   │   ├── instrukcja.astro         # Instrukcja do wydruku dla osoby dodającej wpisy
+│   │   └── stan.json.ts             # Spis wpisów z sha plików (panel sprawdza nim publikację)
+│   │
 │   └── admin/
-│       └── index.astro              # Panel Decap CMS
+│       └── index.astro              # Zapasowy panel Decap CMS
 │
 └── styles/
     └── global.css                   # Tailwind directives + klasy komponentów (.btn, .card, .gradient-bg)
@@ -138,7 +157,7 @@ public/
 
 ### Content Collections
 
-Kolekcja `aktualnosci` — pliki MDX w `src/content/aktualnosci/`.
+Kolekcja `aktualnosci` — pliki `.md` w `src/content/aktualnosci/`. Nie używać `.mdx`: znaki `<` i `{` w treści zatrzymują wtedy budowanie całej strony.
 
 **Schemat** (zdefiniowany w `src/content/config.ts`):
 
@@ -151,7 +170,7 @@ Kolekcja `aktualnosci` — pliki MDX w `src/content/aktualnosci/`.
 | `category` | `enum` | nie | Kategoria wydarzenia |
 | `gallery` | `string[]` | nie | Lista ścieżek do zdjęć galerii |
 
-**Kategorie** (wartości enum w `category`):
+**Kategorie** (wartości `category`; lista w `src/lib/kategorie.ts`, powtórzona tylko w `public/admin/config.yml`):
 - `biwaki-wycieczki` — Biwaki i wycieczki
 - `wydarzenia-sportowe` — Wydarzenia sportowe
 - `zebrania-organizacyjne` — Zebrania i sprawy organizacyjne
@@ -196,7 +215,7 @@ Kolekcja `aktualnosci` — pliki MDX w `src/content/aktualnosci/`.
 - Importuje Navigation + Footer + `global.css`
 - SEO: Open Graph, Twitter Card, canonical URL, keywords
 - Ładuje GLightbox (CSS + JS z CDN), inicjalizuje na `DOMContentLoaded`
-- Netlify Identity Widget z obsługą invite/recovery tokenów z hash URL
+- Linki z e-maili Netlify Identity (`#invite_token=`, `#recovery_token=`) przekazuje do `/panel/`
 
 ### Styling System
 
@@ -221,9 +240,13 @@ Projekt używa **Tailwind CSS** — konfiguracja w `tailwind.config.mjs`.
 - `slide-up` — translateY(10px)→0 + opacity, 0.5s
 - `bounce-gentle` — translateY ±5px, 2s infinite
 
+### Panel aktualności (`/panel/`)
+
+Własny panel dla osoby bez doświadczenia: tytuł, data, kategoria, treść, zdjęcia. Jedno zapisanie = jeden commit na `main` (autor „Panel strony”, bo repo jest publiczne). Nowe wpisy to `<tytul>.md`, zdjęcia `public/uploads/aktualnosci/<nazwa-wpisu>/<skrót>.webp`. Opis dla administratora: `CMS-INSTRUKCJA.md`.
+
 ### Decap CMS
 
-Panel administracyjny pod `/admin/` do zarządzania aktualnościami bez znajomości kodu.
+Zapasowy panel administracyjny pod `/admin/`.
 
 - **Konfiguracja:** `public/admin/config.yml`
 - **Backend:** Git Gateway (produkcja), local backend (development)
@@ -231,13 +254,13 @@ Panel administracyjny pod `/admin/` do zarządzania aktualnościami bez znajomo�
 - **Locale:** polski (pl)
 - **Media:** upload do `public/uploads/`, publiczna ścieżka `/uploads/`
 
-Szczegółowa dokumentacja CMS: `CMS-README.md` (techniczna), `CMS-INSTRUKCJA.md` (dla użytkowników).
+Szczegółowa dokumentacja: `CMS-README.md` (Decap), `CMS-INSTRUKCJA.md` (oba panele i konta, dla administratora).
 
 ### Image Management
 
 - **Statyczne obrazy:** `public/uploads/` — serwowane bezpośrednio, cache 1 rok (netlify.toml)
 - **Obrazy importowane przez Astro:** `src/assets/` — optymalizacja build-time (np. hero image)
-- **Galerie w MDX:** ścieżki w frontmatter `gallery`, wyświetlane przez komponent `Gallery.astro`
+- **Galerie we wpisach:** ścieżki w frontmatter `gallery`; stronę wpisu i Galerię uzupełnia szablon
 - **Konwencja nazw folderów:** `nazwazdarzenia_rok/` (np. `bal_jubileuszowy_2025/`)
 - **Preferowany format:** WebP; skrypt optymalizacji: `node optimize-images.js`
 
@@ -245,35 +268,30 @@ Szczegółowa dokumentacja CMS: `CMS-README.md` (techniczna), `CMS-INSTRUKCJA.md
 
 ### Adding New News Articles
 
-1. Utwórz plik `.mdx` w `src/content/aktualnosci/` (nazwa pliku = slug URL)
+1. Utwórz plik `.md` w `src/content/aktualnosci/` (nazwa pliku = slug URL)
 2. Dodaj frontmatter z wymaganymi polami (`title`, `pubDate`)
 3. Opcjonalnie dodaj `category`, `description`, `gallery`
 4. Obrazy galerii umieść w `public/uploads/nazwa_wydarzenia/`
-5. Jeśli artykuł ma galerię, zaimportuj i użyj komponentu Gallery:
+5. Galerii nie trzeba wstawiać w treść - szablon pokazuje ją sam pod tekstem:
 
-```mdx
+```md
 ---
 title: "Tytuł wydarzenia"
 pubDate: 2025-01-15
-description: "Krótki opis."
 category: "wydarzenia-spoleczne"
 gallery:
   - /uploads/nazwa_wydarzenia/foto1.webp
   - /uploads/nazwa_wydarzenia/foto2.webp
 ---
 
-import Gallery from '../../components/Gallery.astro';
-
 Treść artykułu w Markdown...
-
-<Gallery imagePaths={frontmatter.gallery} galleryId="nazwa-wydarzenia" />
 ```
 
-**Uwaga:** Artykuły bez galerii (np. `nowy-kon.mdx`) nie muszą importować Gallery — pole `gallery` w frontmatter jest opcjonalne, komponent też.
+Bez `description` lista pokazuje początek treści.
 
-### Alternatywnie: Decap CMS
+### Przez panel
 
-Nowe aktualności można dodawać przez panel CMS (`/admin/`), który automatycznie tworzy pliki MDX z poprawnym frontmatter. Wymaga konfiguracji Netlify Identity w produkcji lub `npm run cms` lokalnie.
+Na co dzień wpisy dodaje się w `/panel/`. Przed pracą lokalną zrób `git pull`, bo na `main` mogą być nowe wpisy z panelu.
 
 ### Page Structure
 
@@ -281,6 +299,7 @@ Wszystkie strony używają `MainLayout.astro` z prop `title`. Layout zapewnia na
 
 ### Configuration Notes
 
+- **Build** (`npm run build`): `astro build --force`, bo zachowany na Netlify bufor treści potrafi zepsuć build po zmianie nazw plików
 - **Astro Config** (`astro.config.mjs`): integracje MDX + Tailwind, alias `@` → `/src`
 - **Tailwind** (`tailwind.config.mjs`): custom fonty, kolory, animacje, plugin `@tailwindcss/typography`
 - **Netlify** (`netlify.toml`): build command, cache na uploads, redirect
@@ -306,6 +325,8 @@ Wszystkie strony używają `MainLayout.astro` z prop `title`. Layout zapewnia na
 | `pages/o-hipoterapii/index.astro` | `/o-hipoterapii/` |
 | `pages/faq/index.astro` | `/faq/` |
 | `pages/rodo/index.astro` | `/rodo/` |
+| `pages/panel/index.astro` | `/panel/` |
+| `pages/panel/instrukcja.astro` | `/panel/instrukcja/` |
 | `pages/admin/index.astro` | `/admin/` |
 
 ## Deployment
@@ -328,8 +349,9 @@ Wszystkie strony używają `MainLayout.astro` z prop `title`. Layout zapewnia na
 **Netlify Identity:**
 - Włączone, rejestracja invite-only (max 5 użytkowników na darmowym planie)
 - Endpoint: `https://nowa.hipoterapia.bydgoszcz.pl/.netlify/identity`
-- Wymagane do logowania w panelu CMS na produkcji (`/admin/`)
-- Aktualnie 0 zaproszonych użytkowników — aby ktoś mógł korzystać z CMS, trzeba go zaprosić z panelu Netlify (Identity → Invite users)
+- Wymagane do logowania w panelach na produkcji (`/panel/`, `/admin/`)
+- Konta: panel Netlify → Identity → Users (zapraszanie, usuwanie, reset hasła)
+- Git Gateway jest przez Netlify wycofywany (działa na stronach, które już go mają) - zapis jest zamknięty w `src/panel/repo.ts`, żeby łatwo go podmienić
 
 **Konfiguracja Netlify** (`netlify.toml`):
 - Cache na `/uploads/*`: `max-age=31536000` (1 rok)
@@ -337,4 +359,4 @@ Wszystkie strony używają `MainLayout.astro` z prop `title`. Layout zapewnia na
 
 ### Kontekst
 
-Ta strona (`nowa.hipoterapia.bydgoszcz.pl`) jest nową wersją portalu `hipoterapia.bydgoszcz.pl`. Główna różnica: możliwość dodawania i edycji aktualności przez panel CMS (Decap CMS + Netlify Identity).
+Ta strona (`nowa.hipoterapia.bydgoszcz.pl`) jest nową wersją portalu `hipoterapia.bydgoszcz.pl`. Główna różnica: możliwość dodawania i edycji aktualności przez panel `/panel/`.
