@@ -1,5 +1,5 @@
 ---
-title: "Próba panelu"
+title: "Próba panelu - poprawiona"
 pubDate: 2027-01-01
 category: "zebrania-organizacyjne"
 gallery:
