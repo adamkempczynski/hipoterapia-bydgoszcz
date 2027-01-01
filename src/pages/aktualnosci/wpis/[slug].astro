@@ -2,7 +2,7 @@
 import MainLayout from '../../../layouts/MainLayout.astro';
 import Gallery from '../../../components/Gallery.astro';
 import { KATEGORIE } from '../../../lib/kategorie';
-import { dataWpisu, okladka, opisNadTrescia, pobierzWpisy, zajawka, type Wpis } from '../../../lib/aktualnosci';
+import { adresWpisu, dataWpisu, okladka, opisNadTrescia, pobierzWpisy, zajawka, type Wpis } from '../../../lib/aktualnosci';
 
 export async function getStaticPaths() {
   const posts = await pobierzWpisy();
@@ -22,7 +22,7 @@ const opis = opisNadTrescia(post);
 const maTresc = Boolean(post.body?.trim()); // wpis z samymi zdjęciami nie ma treści
 const kategoria = post.data.category && KATEGORIE[post.data.category].nazwa;
 
-const shareUrl = `https://nowa.hipoterapia.bydgoszcz.pl/aktualnosci/wpis/${post.slug}/`;
+const shareUrl = new URL(adresWpisu(post), Astro.site).href;
 const shareTitle = post.data.title;
 ---
 

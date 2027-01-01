@@ -1,191 +1,60 @@
-# 🚀 Checklist Migracji na Produkcję
+# Przełączenie domeny na hipoterapia.bydgoszcz.pl
 
-## Przed przełączeniem na `hipoterapia.bydgoszcz.pl`
+Stan na 1.01.2027: wszystko przygotowane, **domena nieprzełączona**. Kod zmienia się w jednym miejscu, a zmiany w ustawieniach domeny to dwa wpisy.
 
-### 1. ✅ **Zaktualizuj robots.txt**
-**Plik:** `public/robots.txt`
+## Jak jest teraz
 
-Zmień z:
-```txt
-User-agent: *
-Disallow: /
-```
+Domenę i pocztę obsługuje cyber_Folks (ns1-3.cyberfolks.pl), nową stronę - Netlify.
 
-Na:
-```txt
-User-agent: *
-Allow: /
+| Wpis | Teraz | Po przełączeniu |
+|---|---|---|
+| `hipoterapia.bydgoszcz.pl` A | `195.78.66.141` | `75.2.60.5` |
+| `www` | A `195.78.66.141` | CNAME `hipoterapiabydgoszcz.netlify.app` |
+| `nowa` CNAME | `hipoterapiabydgoszcz.netlify.app` | bez zmian |
+| MX, `mail`, `smtp`, `pop`, `ftp`, TXT (SPF, DKIM, DMARC) | cyber_Folks | **bez zmian - to poczta** |
 
-Sitemap: https://hipoterapia.bydgoszcz.pl/sitemap.xml
-```
+Nie dodawać wpisu AAAA ani drugiego wpisu A dla głównego adresu - Netlify nie wystawi wtedy certyfikatu.
 
----
+Hostingu w cyber_Folks nie wolno wyłączyć: zostaje na nim poczta, stara strona i jedyna kopia dokumentów z lat 2005-2011.
 
-### 2. ✅ **Zaktualizuj astro.config.mjs**
-**Plik:** `astro.config.mjs`
+## Do decyzji przed przełączeniem
 
-Zmień:
-```js
-site: 'https://nowa.hipoterapia.bydgoszcz.pl',
-```
+1. **Polityka prywatności.** W punkcie 4 jest zdanie „Dane nie są przekazywane do państw trzecich”. Wiadomości z formularza kontaktowego przechodzą przez firmę Netlify z USA, więc jest nieprawdziwe. Propozycja w zamian (do akceptacji Towarzystwa):
 
-Na:
-```js
-site: 'https://hipoterapia.bydgoszcz.pl',
-```
+   > Strona internetowa i formularz kontaktowy działają na serwerach firmy Netlify, Inc. z siedzibą w USA. Dane wpisane w formularzu mogą być przekazywane do USA. Netlify uczestniczy w programie Ramy ochrony danych UE-USA (EU-U.S. Data Privacy Framework). Poza tym dane nie są przekazywane do państw trzecich ani organizacji międzynarodowych.
 
----
+2. **Dokumenty z lat 2005-2011** (ok. 40 uchwał, protokołów i sprawozdań). Na nowej stronie ich nie ma, stare linki prowadzą do sprawozdań OPP. Jeśli mają być dostępne, trzeba je przenieść przed przełączeniem.
 
-### 3. ✅ **Zaktualizuj Schema.org URLs**
-**Plik:** `src/components/StructuredData.astro`
+## Dzień wcześniej
 
-Znajdź wszystkie wystąpienia `nowa.hipoterapia.bydgoszcz.pl` i zamień na `hipoterapia.bydgoszcz.pl`:
+- [ ] W cyber_Folks, w ustawieniach DNS, zmniejsz TTL wpisów `hipoterapia.bydgoszcz.pl` A i `www` A z 14400 do 300, jeśli panel na to pozwala. Dzięki temu zmiana i ewentualny powrót potrwają minuty, a nie godziny.
+- [ ] `npm run sprawdz-domene -- nowa` - wszystko ma być OK.
 
-```astro
-"@id": "https://hipoterapia.bydgoszcz.pl/#localbusiness",
-"url": "https://hipoterapia.bydgoszcz.pl",
-"logo": "https://hipoterapia.bydgoszcz.pl/uploads/logos/logo_bw.webp",
-// ... etc
-```
+## Przełączenie
 
-**Szybka zamiana:**
-```bash
-# W terminalu (z głównego katalogu projektu):
-find src/components -name "*.astro" -type f -exec sed -i 's/nowa\.hipoterapia\.bydgoszcz\.pl/hipoterapia.bydgoszcz.pl/g' {} +
-```
+Najlepiej wieczorem. Między krokiem 2 a 3 przeglądarki mogą przez jakiś czas ostrzegać o certyfikacie.
 
----
+1. [ ] **Netlify** → projekt `hipoterapiabydgoszcz` → Domain management → „Add domain alias”: dodaj `hipoterapia.bydgoszcz.pl` (i `www.hipoterapia.bydgoszcz.pl`, jeśli nie doda się samo). Nie rób tego wcześniej niż w dniu przełączenia: bez zmiany DNS Netlify nie wystawi certyfikatu dla tych adresów.
+2. [ ] **cyber_Folks** → DNS: zmień dwa wpisy z tabeli wyżej. Innych nie ruszaj.
+3. [ ] **Netlify** → Domain management → HTTPS: poczekaj, aż na certyfikacie będą adresy `hipoterapia.bydgoszcz.pl`, `www` i `nowa`. Netlify próbuje sam co 10 minut, można kliknąć „Renew certificate”.
+4. [ ] **Netlify** → przy `hipoterapia.bydgoszcz.pl` wybierz „Set as primary domain”. Adres `nowa` zostaw na liście.
+5. [ ] **Kod:** w `astro.config.mjs` zmień `const ADRES = ADRES_TESTOWY;` na `const ADRES = ADRES_DOCELOWY;`, potem build, commit i push. Dopiero po kroku 3 - od tej chwili `nowa.` przekierowuje na główny adres.
+6. [ ] `npm run sprawdz-domene` - wszystko ma być OK.
+7. [ ] Wyślij próbną wiadomość z formularza i próbny e-mail na skrzynkę w domenie (jeśli jest używana).
 
-### 4. ✅ **Zaktualizuj MainLayout.astro**
-**Plik:** `src/layouts/MainLayout.astro`
+## Po przełączeniu
 
-Znajdź i zamień wszystkie Open Graph / canonical URLs:
+- [ ] Osoba dodająca wpisy musi raz zalogować się ponownie, pod nowym adresem: https://hipoterapia.bydgoszcz.pl/panel/. Stary skrót zadziała, bo przekierowuje.
+- [ ] [Google Search Console](https://search.google.com/search-console): dodaj domenę i zgłoś mapę `https://hipoterapia.bydgoszcz.pl/sitemap-index.xml`. Zmiany adresu nie zgłaszaj - domena jest ta sama.
+- [ ] Po kilku dniach przywróć TTL 14400.
+- [ ] Popraw adres strony w `CLAUDE.md` i `README.md`.
 
-```astro
-<meta property="og:url" content="https://hipoterapia.bydgoszcz.pl/" />
-<link rel="canonical" href={`https://hipoterapia.bydgoszcz.pl${Astro.url.pathname}`} />
-```
+## Powrót do starej strony
 
-**Szybka zamiana:**
-```bash
-sed -i 's/nowa\.hipoterapia\.bydgoszcz\.pl/hipoterapia.bydgoszcz.pl/g' src/layouts/MainLayout.astro
-```
+W cyber_Folks przywróć wpisy A `195.78.66.141` dla głównego adresu i `www`. Jeśli krok 5 był już zrobiony, cofnij tę jedną linijkę i wypchnij, inaczej `nowa.` będzie prowadzić na starą stronę.
 
----
+## Co jest przygotowane w kodzie
 
-### 5. ✅ **Rebuild i Deploy**
-
-```bash
-npm run build
-git add .
-git commit -m "Migracja na domenę produkcyjną hipoterapia.bydgoszcz.pl"
-git push origin main
-```
-
-Netlify automatycznie zbuduje i wdroży nową wersję.
-
----
-
-### 6. ✅ **Konfiguracja Netlify (ręcznie w panelu)**
-
-1. Wejdź do Netlify Dashboard → Twój projekt
-2. **Domain settings** → Dodaj `hipoterapia.bydgoszcz.pl` jako primary domain
-3. **DNS:** Ustaw rekord DNS u rejestratora domeny:
-   - Typ: `CNAME` lub `A`
-   - Host: `@` lub `hipoterapia`
-   - Value: Netlify domain (np. `hipoterapiabydgoszcz.netlify.app`)
-4. Zaczekaj na propagację DNS (5-30 min)
-5. Włącz SSL certificate (automatycznie w Netlify)
-
----
-
-### 7. ✅ **Redirect starej strony (opcjonalnie)**
-
-Jeśli chcesz przekierować ruch ze starej strony:
-
-**Plik:** `netlify.toml` (dodaj na końcu)
-
-```toml
-# Redirect old domain to new
-[[redirects]]
-  from = "https://nowa.hipoterapia.bydgoszcz.pl/*"
-  to = "https://hipoterapia.bydgoszcz.pl/:splat"
-  status = 301
-  force = true
-```
-
----
-
-### 8. ✅ **Google Search Console**
-
-Po migracji:
-
-1. Dodaj `hipoterapia.bydgoszcz.pl` do Google Search Console
-2. Wyślij sitemap: `https://hipoterapia.bydgoszcz.pl/sitemap-0.xml`
-3. Zgłoś zmianę adresu (jeśli stara domena była w GSC):
-   - GSC → Settings → Change of address
-   - Wybierz nową domenę
-
----
-
-### 9. ✅ **Google Business Profile**
-
-Zaktualizuj URL strony w profilu Google Business:
-1. Wejdź: https://business.google.com
-2. Twój profil → Edytuj → Strona internetowa
-3. Zmień na: `https://hipoterapia.bydgoszcz.pl`
-
----
-
-### 10. ✅ **Testowanie po migracji**
-
-Sprawdź:
-- ✅ Czy strona ładuje się poprawnie na nowej domenie
-- ✅ Czy wszystkie linki wewnętrzne działają
-- ✅ Czy obrazy się ładują
-- ✅ Czy formularz kontaktowy działa (Netlify Forms)
-- ✅ Czy sitemap jest dostępny: `/sitemap-0.xml`
-- ✅ Czy robots.txt jest poprawny: `/robots.txt`
-- ✅ Czy Schema.org się waliduje: https://search.google.com/test/rich-results
-- ✅ Czy SSL certificate jest aktywny (zielona kłódka)
-
----
-
-## 🎯 **Quick Commands (wszystko w jednym)**
-
-```bash
-# 1. Zaktualizuj wszystkie URLe w plikach
-find src -name "*.astro" -type f -exec sed -i 's/nowa\.hipoterapia\.bydgoszcz\.pl/hipoterapia.bydgoszcz.pl/g' {} +
-find public -name "robots.txt" -type f -exec sed -i 's/nowa\.hipoterapia\.bydgoszcz\.pl/hipoterapia.bydgoszcz.pl/g' {} +
-
-# 2. Zaktualizuj astro.config.mjs (ręcznie)
-# 3. Zaktualizuj robots.txt (usuń Disallow: /, dodaj Sitemap)
-
-# 4. Build i deploy
-npm run build
-git add .
-git commit -m "Migracja na domenę produkcyjną hipoterapia.bydgoszcz.pl"
-git push origin main
-```
-
----
-
-## ⚠️ **Ważne uwagi:**
-
-1. **Backup:** Przed migracją zrób backup obecnej strony produkcyjnej (jeśli istnieje)
-2. **Downtime:** Migracja może zająć 5-30 minut (propagacja DNS)
-3. **SEO:** Po migracji Google może potrzebować 2-4 tygodni na pełną reindeksację
-4. **301 Redirects:** Jeśli stara strona miała pozycje w Google, skonfiguruj 301 redirects
-5. **Testing:** Testuj wszystko dokładnie na testowej domenie przed migracją!
-
----
-
-## 📞 **Support:**
-
-- Netlify Docs: https://docs.netlify.com/domains-https/custom-domains/
-- Astro Docs: https://docs.astro.build/en/guides/deploy/netlify/
-- Google Search Console: https://support.google.com/webmasters
-
----
-
-**Powodzenia z migracją! 🚀**
+- `astro.config.mjs` - jedno miejsce z adresem. Od niego zależą adresy kanoniczne, podglądy na Facebooku, dane dla Google, mapa strony, `robots.txt` i przekierowanie z `nowa.`
+- `public/_redirects` - 667 adresów starej strony prowadzi na odpowiedniki; sprawdzone silnikiem przekierowań Netlify
+- `scripts/sprawdz-domene.mjs` - automatyczne sprawdzenie po przełączeniu

@@ -1,0 +1,68 @@
+# Przekierowania ze starej strony (cyber_Folks, do 2027 roku) na nowe adresy.
+# Liczy się pierwsza pasująca reguła. Polskie litery muszą być zakodowane (ó = %C3%B3).
+
+# Podstrony
+/index.php                                  /
+/index2.php                                 /
+/index2.html                                /
+/nowa/*                                     /
+/oferta.html                                /oferta/
+/oferta_a.html                              /oferta/
+/kadra.html                                 /oferta/kadra/
+/konie.html                                 /oferta/konie/
+/konie_a.html                               /oferta/konie/
+/regulamin.html                             /oferta/regulamin/
+/wolontariusze.html                         /oferta/wolontariusze/
+/o_hipoterapii.html                         /o-hipoterapii/
+/tow_hip.html                               /towarzystwo/
+/historia.html                              /towarzystwo/historia/
+/statut.html                                /towarzystwo/statut/
+/wydarzenia.html                            /towarzystwo/kalendarium/
+/standardy.html                             /standardy-ochrony-maloletnich/
+/kontakt.html                               /kontakt/
+/linki.html                                 /linki/
+/sitemap.xml                                /sitemap-index.xml
+
+# Galerie (gwiazdka obejmuje też osobne strony pojedynczych zdjęć)
+/galeria.html                               /galeria/
+/galeria2.html                              /galeria/
+/galeria_myslecinek_1995-2005*              /aktualnosci/wpis/archiwum-myslecinek-1995-2005/
+/galeria_zdjeciaosielsko*                   /aktualnosci/wpis/zajecia-osielsko-archiwum/
+/galeria_bal_karnawalowy*                   /aktualnosci/wpis/bal-karnawalowy-archiwum/
+/galeria_piknik_kajakarski*                 /aktualnosci/wpis/piknik-kajakarski-archiwum/
+/galeria_splyw_na_brdzie*                   /aktualnosci/wpis/splyw-na-brdzie-archiwum/
+/galeria_bal_na_dzikim_zachodzie*           /aktualnosci/wpis/bal-na-dzikim-zachodzie/
+/bal_na_dzikim_zachodzie.html               /aktualnosci/wpis/bal-na-dzikim-zachodzie/
+/galeria_osielsko_wiosna_2007*              /aktualnosci/wpis/osielsko-wiosna-2007/
+/osielsko_wiosna_2007.html                  /aktualnosci/wpis/osielsko-wiosna-2007/
+/galeria_mecz_pilkarski_27_kwietnia_07*     /aktualnosci/wpis/mecz-pilkarski-2007/
+/galeria_biwak_16_17_czerwca*               /aktualnosci/wpis/biwak-czerwcowy-2007/
+/biwak_16_17_czerwca.html                   /aktualnosci/wpis/biwak-czerwcowy-2007/
+/galeria_pozegnanie_lata_23_09_2007*        /aktualnosci/wpis/pozegnanie-lata-2007/
+/pozegnanie_lata_23_09_2007.html            /aktualnosci/wpis/pozegnanie-lata-2007/
+/galeria_mecz_10.05.2008*                   /aktualnosci/wpis/mecz-pilkarski-2008/
+/mecz_10.05.2008.html                       /aktualnosci/wpis/mecz-pilkarski-2008/
+/galeria_splyw_8.06.2008*                   /aktualnosci/wpis/splyw-kajakowy-2008/
+/splyw_8.06.2008.html                       /aktualnosci/wpis/splyw-kajakowy-2008/
+
+# Dokumenty, które są na nowej stronie
+/druki/sprawozdania_OPP/2023/Sprawozdanize_merytoryczne_2023.pdf         /uploads/druki/sprawozdania_OPP/2023/Sprawozdanie_merytoryczne_2023.pdf
+/druki/sprawozdania_OPP/2024/Sprawozdanize_merytoryczne_2024.pdf         /uploads/druki/sprawozdania_OPP/2024/Sprawozdanie_merytoryczne_2024.pdf
+/druki/sprawozdania_OPP/2023/Rachunek_zysk%C3%B3w_i_strat_2023.pdf       /uploads/druki/sprawozdania_OPP/2023/Rachunek_zyskow_i_strat_2023.pdf
+/druki/sprawozdania_OPP/2024/Rachunek_zysk%C3%B3w_i_strat_2024.pdf       /uploads/druki/sprawozdania_OPP/2024/Rachunek_zyskow_i_strat_2024.pdf
+/druki/sprawozdania_OPP/*                   /uploads/druki/sprawozdania_OPP/:splat
+/druki/standardy/*                          /uploads/druki/standardy/:splat
+/druki/ankieta_2020.doc                     /uploads/druki/ankieta_2020.doc
+/druki/ankieta_kwalifikacyjna_covid-19.docx /uploads/druki/ankieta_kwalifikacyjna_covid-19.docx
+/druki/deklaracja_czlonkowska_2020.doc      /uploads/druki/deklaracja_czlonkowska_2020.doc
+/druki/indywidualna_karta_informacyjna_pacjenta_2020.doc   /uploads/druki/indywidualna_karta_informacyjna_pacjenta_2020.doc
+
+# Dokumenty z lat 2005-2011, których na nowej stronie nie ma
+/druki/plakat.doc                           /aktualnosci/
+/program_konferencji.doc                    /aktualnosci/
+/druki/*                                    /towarzystwo/sprawozdania-opp/
+/2005_sprawozdanie.doc                      /towarzystwo/sprawozdania-opp/
+/2006_sprawozdanie.doc                      /towarzystwo/sprawozdania-opp/
+/2007_sprawozdanie.doc                      /towarzystwo/sprawozdania-opp/
+/sprawozdanie_z_dzialalnosci_2007.doc       /towarzystwo/sprawozdania-opp/
+/sprawozdanie_merytoryczne_2007.doc         /towarzystwo/sprawozdania-opp/

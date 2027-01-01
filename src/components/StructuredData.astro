@@ -1,25 +1,23 @@
 ---
 /**
- * Schema.org Structured Data for SEO
- * LocalBusiness + Organization + WebSite schemas
+ * Dane strukturalne schema.org dla Google: LocalBusiness, Organization, WebSite.
+ * Adres strony bierze się z astro.config.mjs.
  */
-const currentYear = new Date().getFullYear();
----
+const adres = Astro.site!.origin;
 
-<!-- LocalBusiness Schema - for local SEO and Google Maps -->
-<script type="application/ld+json">
-{
+// LocalBusiness - for local SEO and Google Maps
+const firma = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://nowa.hipoterapia.bydgoszcz.pl/#localbusiness",
+  "@id": `${adres}/#localbusiness`,
   "name": "Bydgoskie Towarzystwo Hipoterapeutyczne Myślęcinek",
   "alternateName": "BTH Myślęcinek",
   "description": "Profesjonalna hipoterapia w Bydgoszczy dla dzieci i dorosłych z niepełnosprawnościami. Terapia z udziałem koni prowadzona przez certyfikowanych hipoterapeutów od 1995 roku.",
-  "url": "https://nowa.hipoterapia.bydgoszcz.pl",
-  "logo": "https://nowa.hipoterapia.bydgoszcz.pl/uploads/logos/logo_bw.webp",
+  "url": adres,
+  "logo": `${adres}/uploads/logos/logo_bw.webp`,
   "image": [
-    "https://nowa.hipoterapia.bydgoszcz.pl/uploads/logos/logo_bw.webp",
-    "https://nowa.hipoterapia.bydgoszcz.pl/uploads/index_na_koniu.webp"
+    `${adres}/uploads/logos/logo_bw.webp`,
+    `${adres}/uploads/index_na_koniu.webp`
   ],
   "telephone": "+48727912331",
   "email": "hipoterapia.bydgoszcz@poczta.onet.pl",
@@ -35,7 +33,7 @@ const currentYear = new Date().getFullYear();
   "geo": {
     "@type": "GeoCoordinates",
     "latitude": 53.160863,
-    "longitude": 18.038360
+    "longitude": 18.03836
   },
   "areaServed": {
     "@type": "City",
@@ -45,7 +43,13 @@ const currentYear = new Date().getFullYear();
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
       "opens": "15:30",
       "closes": "19:00"
     },
@@ -74,20 +78,18 @@ const currentYear = new Date().getFullYear();
   ],
   "foundingDate": "1995",
   "slogan": "Profesjonalna hipoterapia w Bydgoszczy od 1995 roku"
-}
-</script>
+};
 
-<!-- Organization Schema - for brand recognition -->
-<script type="application/ld+json">
-{
+// Organization - for brand recognition
+const organizacja = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://nowa.hipoterapia.bydgoszcz.pl/#organization",
+  "@id": `${adres}/#organization`,
   "name": "Bydgoskie Towarzystwo Hipoterapeutyczne Myślęcinek",
   "legalName": "Bydgoskie Towarzystwo Hipoterapeutyczne Myślęcinek",
   "alternateName": "BTH Myślęcinek",
-  "url": "https://nowa.hipoterapia.bydgoszcz.pl",
-  "logo": "https://nowa.hipoterapia.bydgoszcz.pl/uploads/logos/logo_bw.webp",
+  "url": adres,
+  "logo": `${adres}/uploads/logos/logo_bw.webp`,
   "foundingDate": "1995",
   "foundingLocation": {
     "@type": "Place",
@@ -118,21 +120,23 @@ const currentYear = new Date().getFullYear();
   "nonprofitStatus": "NonprofitOPP",
   "taxID": "0000120586",
   "description": "Organizacja pożytku publicznego (OPP) prowadząca hipoterapię dla dzieci i dorosłych z niepełnosprawnościami w Bydgoszczy od 1995 roku."
-}
-</script>
+};
 
-<!-- WebSite Schema - for site-wide search -->
-<script type="application/ld+json">
-{
+// WebSite - for site-wide search
+const witryna = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://nowa.hipoterapia.bydgoszcz.pl/#website",
-  "url": "https://nowa.hipoterapia.bydgoszcz.pl",
+  "@id": `${adres}/#website`,
+  "url": adres,
   "name": "Hipoterapia Bydgoszcz - BTH Myślęcinek",
   "description": "Profesjonalna hipoterapia w Bydgoszczy. Terapia z udziałem koni dla dzieci i dorosłych z niepełnosprawnościami.",
   "publisher": {
-    "@id": "https://nowa.hipoterapia.bydgoszcz.pl/#organization"
+    "@id": `${adres}/#organization`
   },
   "inLanguage": "pl-PL"
-}
-</script>
+};
+---
+
+{[firma, organizacja, witryna].map((dane) => (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(dane)} />
+))}

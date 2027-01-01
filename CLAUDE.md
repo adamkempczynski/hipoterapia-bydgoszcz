@@ -359,4 +359,6 @@ Wszystkie strony używają `MainLayout.astro` z prop `title`. Layout zapewnia na
 
 ### Kontekst
 
+Adres strony ustawia się tylko w `astro.config.mjs` (`ADRES`). Stare adresy przekierowuje `public/_redirects`. Kroki przełączenia na `hipoterapia.bydgoszcz.pl`: `MIGRATION-CHECKLIST.md`, sprawdzenie: `npm run sprawdz-domene`.
+
 Ta strona (`nowa.hipoterapia.bydgoszcz.pl`) jest nową wersją portalu `hipoterapia.bydgoszcz.pl`. Główna różnica: możliwość dodawania i edycji aktualności przez panel `/panel/`.
