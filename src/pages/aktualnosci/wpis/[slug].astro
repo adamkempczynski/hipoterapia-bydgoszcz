@@ -1,10 +1,11 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import Gallery from '../../../components/Gallery.astro';
+import { KATEGORIE } from '../../../lib/kategorie';
+import { dataWpisu, okladka, opisNadTrescia, pobierzWpisy, zajawka, type Wpis } from '../../../lib/aktualnosci';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('aktualnosci');
+  const posts = await pobierzWpisy();
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: { post },
@@ -12,22 +13,14 @@ export async function getStaticPaths() {
 }
 
 type Props = {
-  post: CollectionEntry<'aktualnosci'>;
+  post: Wpis;
 };
 
 const { post } = Astro.props;
 const { Content } = await post.render();
-
-// Determine OG image: use post.image, or first gallery image, or fallback to default
-const ogImage = post.data.image || (post.data.gallery && post.data.gallery.length > 0 ? post.data.gallery[0] : undefined);
-
-const categories = {
-  'biwaki-wycieczki': 'Biwaki i wycieczki',
-  'wydarzenia-sportowe': 'Wydarzenia sportowe',
-  'zebrania-organizacyjne': 'Zebrania i sprawy organizacyjne',
-  'wydarzenia-spoleczne': 'Wydarzenia społeczne',
-  'programy-dotacyjne': 'Programy dotacyjne'
-};
+const opis = opisNadTrescia(post);
+const maTresc = Boolean(post.body?.trim()); // wpis z samymi zdjęciami nie ma treści
+const kategoria = post.data.category && KATEGORIE[post.data.category].nazwa;
 
 const shareUrl = `https://nowa.hipoterapia.bydgoszcz.pl/aktualnosci/wpis/${post.slug}/`;
 const shareTitle = post.data.title;
@@ -35,31 +28,25 @@ const shareTitle = post.data.title;
 
 <MainLayout
   title={post.data.title}
-  description={post.data.description}
-  ogImage={ogImage}
+  description={zajawka(post) || undefined}
+  ogImage={okladka(post)}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <article class="card">
     <header class="post-header">
       <h1>{post.data.title}</h1>
       <div class="post-meta">
-        <time>{post.data.pubDate.toLocaleDateString('pl-PL', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric'
-        })}</time>
-        {post.data.category && (
-          <span class="category-badge">{categories[post.data.category]}</span>
-        )}
+        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{dataWpisu(post)}</time>
+        {kategoria && <span class="category-badge">{kategoria}</span>}
       </div>
-      {post.data.description && (
-        <p class="post-description">{post.data.description}</p>
-      )}
+      {opis && <p class="post-description">{opis}</p>}
     </header>
 
-    <div class="post-content">
-      <Content />
-    </div>
+    {maTresc && (
+      <div class="post-content">
+        <Content />
+      </div>
+    )}
 
     <!-- Gallery - automatically displayed if gallery exists in frontmatter -->
     {post.data.gallery && post.data.gallery.length > 0 && (
@@ -74,7 +61,7 @@ const shareTitle = post.data.title;
           />
         ) : (
           <!-- Multiple images - display as gallery -->
-          <Gallery imagePaths={post.data.gallery} galleryId={post.slug} />
+          <Gallery imagePaths={post.data.gallery} galleryId={post.slug} title={post.data.title} />
         )}
       </div>
     )}
@@ -148,7 +135,7 @@ const shareTitle = post.data.title;
         <a href="/aktualnosci/" class="back-to-archive">← Powrót do archiwum aktualności</a>
         {post.data.category && (
           <a href={`/aktualnosci/kategoria/${post.data.category}/`} class="category-link">
-            Zobacz więcej: {categories[post.data.category]} →
+            Zobacz więcej: {kategoria} →
           </a>
         )}
       </div>
@@ -208,6 +195,11 @@ const shareTitle = post.data.title;
     font-size: 1.05rem;
   }
 
+  /* Krótsze wiersze czyta się łatwiej */
+  .post-content > :global(*) {
+    max-width: 46rem;
+  }
+
   .post-content :global(h2) {
     color: #1f2937;
     border-bottom: 3px solid #85c69a;
@@ -229,6 +221,21 @@ const shareTitle = post.data.title;
   .post-content :global(ul), .post-content :global(ol) {
     padding-left: 1.75rem;
     margin: 1.5rem 0;
+  }
+
+  /* Tailwind domyślnie chowa kropki i numery list */
+  .post-content :global(ul) {
+    list-style: disc;
+  }
+
+  .post-content :global(ol) {
+    list-style: decimal;
+  }
+
+  .post-content :global(a) {
+    color: #22613a;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
   }
 
   .post-content :global(li) {

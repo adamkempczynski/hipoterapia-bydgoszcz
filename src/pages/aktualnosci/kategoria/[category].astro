@@ -1,136 +1,59 @@
 ---
-import { getCollection } from 'astro:content';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import WpisNaLiscie from '../../../components/WpisNaLiscie.astro';
+import { KATEGORIE, KLUCZE_KATEGORII } from '../../../lib/kategorie';
+import { pobierzWpisy, rokWpisu } from '../../../lib/aktualnosci';
 
 export async function getStaticPaths() {
-  const categories = {
-    'biwaki-wycieczki': 'Biwaki i wycieczki',
-    'wydarzenia-sportowe': 'Wydarzenia sportowe',
-    'zebrania-organizacyjne': 'Zebrania i sprawy organizacyjne',
-    'wydarzenia-spoleczne': 'Wydarzenia społeczne',
-    'programy-dotacyjne': 'Programy dotacyjne'
-  };
-  const posts = await getCollection('aktualnosci');
-
-  return Object.keys(categories).map(category => {
-    const categoryPosts = posts.filter(post => post.data.category === category);
-    return {
-      params: { category },
-      props: {
-        category,
-        categories,
-        posts: categoryPosts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-      }
-    };
-  });
+  const wpisy = await pobierzWpisy();
+  return KLUCZE_KATEGORII.map(kategoria => ({
+    params: { category: kategoria },
+    props: { kategoria, wpisy: wpisy.filter(wpis => wpis.data.category === kategoria) },
+  }));
 }
 
-const { category, categories, posts } = Astro.props;
-const categoryName = categories[category];
-
-// Grupowanie postów według lat
-const postsByYear = posts.reduce((acc, post) => {
-  const year = post.data.pubDate.getFullYear();
-  if (!acc[year]) {
-    acc[year] = [];
-  }
-  acc[year].push(post);
-  return acc;
-}, {} as Record<number, typeof posts>);
-
-const sortedYears = Object.keys(postsByYear)
-  .map(year => parseInt(year))
-  .sort((a, b) => b - a);
+const { kategoria, wpisy } = Astro.props;
+const { nazwa } = KATEGORIE[kategoria];
+const lata = [...new Set(wpisy.map(rokWpisu))];
 ---
 
-<MainLayout title={categoryName}>
+<MainLayout title={nazwa}>
   <PageHero
-    title={categoryName}
-    breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Aktualności', href: '/aktualnosci/' }, { label: categoryName }]}
+    title={nazwa}
+    breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Aktualności', href: '/aktualnosci/' }, { label: nazwa }]}
   />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-    <a href="/aktualnosci/" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
-      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Wszystkie aktualności
-    </a>
-    <div class="flex flex-wrap gap-2">
-      {Object.entries(categories).map(([key, name]) =>
-        key !== category ? (
-          <a href={`/aktualnosci/kategoria/${key}/`} class="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 text-sm font-medium rounded-full hover:bg-primary-200 transition-colors">
-            {name}
-          </a>
-        ) : null
-      )}
-    </div>
-  </div>
-
-  {posts.length > 0 ? (
-    <div class="space-y-8">
-      {sortedYears.map(year => (
-        <section class="card p-8">
-          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-            <svg class="w-6 h-6 text-primary-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
-            {year}
-          </h2>
-          <div class="space-y-6">
-            {postsByYear[year].map(post => (
-              <article class="group border-l-4 border-primary-200 hover:border-primary-500 bg-gray-50 hover:bg-white rounded-r-lg p-6 transition-all duration-300 hover:shadow-md">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div class="flex-1">
-                    <h3 class="text-xl font-semibold text-gray-900 group-hover:text-primary-700 transition-colors mb-2">
-                      <a href={`/aktualnosci/wpis/${post.slug}/`} class="text-decoration-none">{post.data.title}</a>
-                    </h3>
-                    <div class="flex flex-wrap items-center gap-4 mb-3">
-                      <time class="text-sm text-gray-500 flex items-center">
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                        {post.data.pubDate.toLocaleDateString('pl-PL', {
-                          day: 'numeric',
-                          month: 'long',
-                          year: 'numeric'
-                        })}
-                      </time>
-                    </div>
-                    {post.data.description && (
-                      <p class="text-gray-600 line-clamp-2">{post.data.description}</p>
-                    )}
-                  </div>
-                  <div class="flex-shrink-0">
-                    <a
-                      href={`/aktualnosci/wpis/${post.slug}/`}
-                      class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors"
-                    >
-                      Czytaj
-                      <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
-  ) : (
-    <div class="card p-8 text-center">
-      <p class="text-gray-600 mb-4">Brak wpisów w kategorii „{categoryName}".</p>
-      <a href="/aktualnosci/" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
-        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <a href="/aktualnosci/" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
-        Powrót do wszystkich aktualności
+        Wszystkie aktualności
       </a>
+      <div class="flex flex-wrap gap-2">
+        {KLUCZE_KATEGORII.filter(klucz => klucz !== kategoria).map(klucz => (
+          <a href={`/aktualnosci/kategoria/${klucz}/`} class="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 text-sm font-medium rounded-full hover:bg-primary-200 transition-colors">
+            {KATEGORIE[klucz].nazwa}
+          </a>
+        ))}
+      </div>
     </div>
-  )}
+
+    {wpisy.length > 0 ? (
+      <div class="space-y-8">
+        {lata.map(rok => (
+          <section class="card p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">{rok}</h2>
+            <div class="space-y-6">
+              {wpisy.filter(wpis => rokWpisu(wpis) === rok).map(wpis => <WpisNaLiscie wpis={wpis} pokazKategorie={false} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div class="card p-8 text-center text-gray-600">Brak wpisów w kategorii „{nazwa}”.</div>
+    )}
   </div>
 </MainLayout>

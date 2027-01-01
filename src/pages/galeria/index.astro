@@ -3,175 +3,28 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import Gallery from '../../components/Gallery.astro';
 import PageHero from '../../components/PageHero.astro';
 import ScrollReveal from '../../components/ScrollReveal.astro';
+import { adresWpisu, dataWpisu, odmiana, okladka, pobierzWpisy, rokWpisu } from '../../lib/aktualnosci';
 
-// Current galleries displayed inline (2024-2026, already on the site)
-const currentGalleries = [
-	{
-		title: "Biwak i wycieczka do ZOO 2026",
-		description: "Biwak w Jarużynie i wycieczka do Nowego ZOO w Poznaniu - 20-21.06.2026",
-		images: [
-			"/uploads/biwak_06_2026/biwak_2026_01.webp",
-			"/uploads/biwak_06_2026/biwak_2026_02.webp",
-			"/uploads/biwak_06_2026/biwak_2026_03.webp",
-			"/uploads/biwak_06_2026/biwak_2026_04.webp",
-			"/uploads/biwak_06_2026/biwak_2026_05.webp",
-			"/uploads/biwak_06_2026/biwak_2026_06.webp",
-			"/uploads/biwak_06_2026/biwak_2026_07.webp",
-			"/uploads/biwak_06_2026/biwak_2026_08.webp",
-			"/uploads/biwak_06_2026/biwak_2026_09.webp",
-			"/uploads/biwak_06_2026/biwak_2026_10.webp",
-			"/uploads/biwak_06_2026/biwak_2026_11.webp",
-			"/uploads/biwak_06_2026/biwak_2026_12.webp",
-			"/uploads/biwak_06_2026/biwak_2026_13.webp",
-			"/uploads/biwak_06_2026/biwak_2026_14.webp",
-			"/uploads/biwak_06_2026/biwak_2026_15.webp",
-			"/uploads/biwak_06_2026/biwak_2026_16.webp",
-			"/uploads/biwak_06_2026/biwak_2026_17.webp",
-			"/uploads/biwak_06_2026/biwak_2026_18.webp",
-			"/uploads/biwak_06_2026/biwak_2026_19.webp",
-			"/uploads/biwak_06_2026/biwak_2026_20.webp",
-		],
-		id: "biwak-2026",
-		postUrl: "/aktualnosci/wpis/biwak-zoo-poznan-2026/",
-	},
-	{
-		title: "Spływ kajakowy 2026",
-		description: "XX spływ kajakowy i piknik z STK „Bydgostia” - 24.05.2026",
-		images: [
-			"/uploads/splyw_2026/splyw_2026_01.webp",
-			"/uploads/splyw_2026/splyw_2026_02.webp",
-			"/uploads/splyw_2026/splyw_2026_03.webp",
-			"/uploads/splyw_2026/splyw_2026_04.webp",
-			"/uploads/splyw_2026/splyw_2026_05.webp",
-			"/uploads/splyw_2026/splyw_2026_06.webp",
-			"/uploads/splyw_2026/splyw_2026_08.webp",
-			"/uploads/splyw_2026/splyw_2026_09.webp",
-			"/uploads/splyw_2026/splyw_2026_10.webp",
-			"/uploads/splyw_2026/splyw_2026_11.webp",
-			"/uploads/splyw_2026/splyw_2026_12.webp",
-			"/uploads/splyw_2026/splyw_2026_13.webp",
-			"/uploads/splyw_2026/splyw_2026_14.webp",
-			"/uploads/splyw_2026/splyw_2026_15.webp",
-			"/uploads/splyw_2026/splyw_2026_16.webp",
-			"/uploads/splyw_2026/splyw_2026_17.webp",
-			"/uploads/splyw_2026/splyw_2026_18.webp",
-			"/uploads/splyw_2026/splyw_2026_19.webp",
-			"/uploads/splyw_2026/splyw_2026_20.webp",
-		],
-		id: "splyw-2026",
-		postUrl: "/aktualnosci/wpis/splyw-kajakowy-piknik-2026/",
-	},
-	{
-		title: "Zabawa Mikołajkowa 2025",
-		description: "Zabawa Mikołajkowa w klubie „Logistyk” - 28.11.2025",
-		images: [
-			"/uploads/zabawa_mikolajkowa_2025/zabawa_mikolajkowa0.webp",
-			"/uploads/zabawa_mikolajkowa_2025/zabawa_mikolajkowa1.webp",
-			"/uploads/zabawa_mikolajkowa_2025/zabawa_mikolajkowa2.webp",
-			"/uploads/zabawa_mikolajkowa_2025/zabawa_mikolajkowa3.webp",
-		],
-		id: "zabawa-mikolajkowa-2025",
-		postUrl: "/aktualnosci/wpis/bal-mikołajkowy/",
-	},
-	{
-		title: "Spływ kajakowy 2025",
-		description: "Wspaniała integracja na wodzie \u2014 spływ kajakowy z uczestnikami i rodzinami.",
-		images: [
-			"/uploads/splyw_2025/splyw_2025_01.webp",
-			"/uploads/splyw_2025/splyw_2025_02.webp",
-			"/uploads/splyw_2025/splyw_2025_03.webp",
-			"/uploads/splyw_2025/splyw_2025_04.webp",
-			"/uploads/splyw_2025/splyw_2025_05.webp",
-			"/uploads/splyw_2025/splyw_2025_06.webp",
-			"/uploads/splyw_2025/splyw_2025_07.webp",
-			"/uploads/splyw_2025/splyw_2025_08.webp",
-		],
-		id: "splyw-2025",
-	},
-	{
-		title: "Bal Jubileuszowy 2025",
-		description: "Eleganckie święto z okazji 30-lecia działalności Towarzystwa.",
-		images: [
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_01.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_02.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_03.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_04.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_05.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_06.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_07.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_08.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_09.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_10.webp",
-			"/uploads/bal_jubileuszowy_2025/bal_jubileuszowy_2025_11.webp",
-		],
-		id: "bal-jubileuszowy-2025",
-	},
-	{
-		title: "Mecz piłki nożnej z Zeelandią",
-		description: "Sportowa rywalizacja i integracja podczas meczu piłkarskiego \u2014 28.09.2024",
-		images: [
-			"/uploads/mecz_28_09_2024/mecz2024-1.webp",
-			"/uploads/mecz_28_09_2024/mecz2024-2.webp",
-			"/uploads/mecz_28_09_2024/mecz2024-3.webp",
-			"/uploads/mecz_28_09_2024/mecz2024-4.webp",
-			"/uploads/mecz_28_09_2024/mecz2024-5.webp",
-		],
-		id: "mecz-zeelandia-2024",
-	},
-	{
-		title: "Biwak w Jarużynie 2024",
-		description: "Letni obóz z końmi w malowniczej okolicy Jarużyna.",
-		images: [
-			"/uploads/biwak_jaruzyn_2024/biwak1.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak2.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak3.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak4.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak5.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak6.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak7.webp",
-			"/uploads/biwak_jaruzyn_2024/biwak8.webp",
-		],
-		id: "biwak-jaruzyn-2024",
-	},
-	{
-		title: "Spływ kajakowy 2024",
-		description: "Spływ kajakowy z czerwca 2024 roku \u2014 9.06.2024",
-		images: [
-			"/uploads/splyw_09_06_2024/splyw1_09_06_2024.webp",
-			"/uploads/splyw_09_06_2024/splyw2_09_06_2024.webp",
-			"/uploads/splyw_09_06_2024/splyw3_09_06_2024.webp",
-			"/uploads/splyw_09_06_2024/splyw4_09_06_2024.webp",
-			"/uploads/splyw_09_06_2024/splyw5_09_06_2024.webp",
-			"/uploads/splyw_09_06_2024/splyw6_09_06_2024.webp",
-			"/uploads/splyw_09_06_2024/splyw7_09_06_2024.webp",
-		],
-		id: "splyw-czerwiec-2024",
-	},
-];
+// Galeria powstaje sama: trafia tu każda aktualność, która ma co najmniej 2 zdjęcia.
+const NAJNOWSZYCH = 8; // tyle wydarzeń pokazujemy ze zdjęciami, starsze jako kafelki
+const PODGLAD = 6; // tyle zdjęć widać od razu, reszta jest we wpisie
 
-// Archive events — each links to its own aktualności post
-const archiveEvents = [
-	{ title: "Spływ kajakowy 2008", date: "8 czerwca 2008", photos: 77, slug: "splyw-kajakowy-2008", thumb: "/uploads/splyw_2008/1.webp" },
-	{ title: "Mecz piłkarski 2008", date: "10 maja 2008", photos: 56, slug: "mecz-pilkarski-2008", thumb: "/uploads/mecz_2008/1.webp" },
-	{ title: "Pożegnanie lata 2007", date: "23 września 2007", photos: 52, slug: "pozegnanie-lata-2007", thumb: "/uploads/pozegnanie_lata_2007/1.webp" },
-	{ title: "Biwak czerwcowy 2007", date: "16\u201317 czerwca 2007", photos: 46, slug: "biwak-czerwcowy-2007", thumb: "/uploads/biwak_06_2007/1.webp" },
-	{ title: "Mecz piłkarski 2007", date: "27 kwietnia 2007", photos: 52, slug: "mecz-pilkarski-2007", thumb: "/uploads/mecz_pilkarski_2007/1.webp" },
-	{ title: "Osielsko \u2014 wiosna 2007", date: "wiosna 2007", photos: 10, slug: "osielsko-wiosna-2007", thumb: "/uploads/osielsko_wiosna_2007/1.webp" },
-	{ title: "Bal na Dzikim Zachodzie", date: "1 lutego 2007", photos: 48, slug: "bal-na-dzikim-zachodzie", thumb: "/uploads/bal_na_dzikim_zachodzie/1.webp" },
-	{ title: "Spływ na Brdzie", date: "24 września 2006", photos: 105, slug: "splyw-na-brdzie-archiwum", thumb: "/uploads/splyw_na_brdzie/1.webp" },
-	{ title: "Sobótkowy piknik", date: "24 czerwca 2006", photos: 42, slug: "piknik-kajakarski-archiwum", thumb: "/uploads/piknik_kajakarski/1.webp" },
-	{ title: "Osielsko - zima 2006", date: "zima 2006", photos: 41, slug: "zajecia-osielsko-archiwum", thumb: "/uploads/zdjecia_osielsko/1.webp" },
-	{ title: "Bal karnawałowy", date: "9 lutego 2006", photos: 20, slug: "bal-karnawalowy-archiwum", thumb: "/uploads/bal_karnawalowy/1.webp" },
-	{ title: "Myślęcinek 1995\u20132005", date: "1995\u20132005", photos: 17, slug: "archiwum-myslecinek-1995-2005", thumb: "/uploads/archiwum_1995_2005/1.webp" },
-];
+const wydarzenia = (await pobierzWpisy())
+	.filter((wpis) => (wpis.data.gallery?.length ?? 0) >= 2)
+	.map((wpis) => ({ wpis, zdjecia: wpis.data.gallery! }));
+const najnowsze = wydarzenia.slice(0, NAJNOWSZYCH);
+const archiwum = wydarzenia.slice(NAJNOWSZYCH);
 
-const totalArchivePhotos = archiveEvents.reduce((sum, e) => sum + e.photos, 0);
+const ileZdjec = (lista: typeof wydarzenia) => lista.reduce((suma, { zdjecia }) => suma + zdjecia.length, 0);
+const zdjec = (n: number) => odmiana(n, 'zdjęcie', 'zdjęcia', 'zdjęć');
+const lataArchiwum = archiwum.map(({ wpis }) => rokWpisu(wpis));
+const zakresLat = `${Math.min(...lataArchiwum)}-${Math.max(...lataArchiwum)}`;
 ---
 
 <MainLayout
   title="Galeria"
   description="Galeria zdjęć z zajęć hipoterapii w Bydgoszczy - zobacz nasze wydarzenia, spływy kajakowe, biwaki i codzienne zajęcia rehabilitacyjne z terapeutycznymi końmi."
-  ogImage={currentGalleries[0]?.images[0]}
+  ogImage={najnowsze[0] && okladka(najnowsze[0].wpis)}
 >
 	<PageHero
 		title="Galeria zdjęć"
@@ -197,61 +50,61 @@ const totalArchivePhotos = archiveEvents.reduce((sum, e) => sum + e.photos, 0);
 			</div>
 		</div>
 
-		<!-- Current galleries (2024-2026) — displayed inline -->
-		{currentGalleries.map((gallery, i) => (
-			<ScrollReveal animation="up" delay={i % 2 === 1 ? 150 : 0}>
+		<!-- Najnowsze wydarzenia ze zdjęciami -->
+		{najnowsze.map(({ wpis, zdjecia }) => (
+			<ScrollReveal animation="up">
 			<section class="mb-16">
-				<div class="card-warm p-8">
-					<div class="flex items-center justify-between mb-6">
-						<div>
-							<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{gallery.title}</h2>
-							<p class="text-gray-600">{gallery.description}</p>
-						</div>
+				<div class="card-warm p-6 sm:p-8">
+					<h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">{wpis.data.title}</h2>
+					<p class="text-gray-600">{dataWpisu(wpis)}</p>
+					<Gallery imagePaths={zdjecia.slice(0, PODGLAD)} galleryId={wpis.slug} title={wpis.data.title} />
+					<div class="mt-6 text-center">
+						<a href={adresWpisu(wpis)} class="btn btn-md bg-primary-600 hover:bg-primary-700 text-white rounded-xl">
+							{zdjecia.length > PODGLAD ? `Zobacz wszystkie zdjęcia (${zdjecia.length}) i relację` : 'Przeczytaj relację'}
+						</a>
 					</div>
-					<Gallery imagePaths={gallery.images} galleryId={gallery.id} />
 				</div>
 			</section>
 			</ScrollReveal>
 		))}
 
-		<!-- Archive section -->
-		<ScrollReveal animation="up">
-		<section class="mb-12">
-			<div class="text-center mb-10">
-				<h2 class="section-heading mb-4">
-					Archiwum <span class="text-primary-600">fotograficzne</span>
-				</h2>
-				<p class="text-gray-600 max-w-2xl mx-auto mb-2">
-					Zdjęcia z wydarzeń Towarzystwa z lat 1995&ndash;2008 &mdash; przeniesione z poprzedniej strony internetowej.
-					Kliknij wydarzenie, aby zobaczyć pełną galerię.
-				</p>
-				<p class="text-sm text-gray-600">{totalArchivePhotos} zdjęć z {archiveEvents.length} wydarzeń</p>
-			</div>
+		<!-- Starsze wydarzenia -->
+		{archiwum.length > 0 && (
+			<section class="mb-12">
+				<div class="text-center mb-10">
+					<h2 class="section-heading mb-4">
+						Archiwum <span class="text-primary-600">fotograficzne</span>
+					</h2>
+					<p class="text-gray-600 max-w-2xl mx-auto mb-2">
+						Zdjęcia ze starszych wydarzeń Towarzystwa ({zakresLat}). Kliknij wydarzenie, aby zobaczyć pełną galerię.
+					</p>
+					<p class="text-sm text-gray-600">{zdjec(ileZdjec(archiwum))} z {archiwum.length} wydarzeń</p>
+				</div>
 
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-				{archiveEvents.map((event) => (
-					<a href={`/aktualnosci/wpis/${event.slug}/`} class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 no-underline">
-						<div class="relative overflow-hidden h-48">
-							<img
-								src={event.thumb}
-								alt={event.title}
-								class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-								loading="lazy"
-							/>
-							<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-							<div class="absolute bottom-3 left-3 right-3">
-								<h3 class="text-white font-bold text-lg leading-tight">{event.title}</h3>
-								<p class="text-white/80 text-sm mt-1">{event.date}</p>
+				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+					{archiwum.map(({ wpis, zdjecia }) => (
+						<a href={adresWpisu(wpis)} class="group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 no-underline">
+							<div class="relative overflow-hidden h-48">
+								<img
+									src={okladka(wpis)}
+									alt=""
+									class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+									loading="lazy"
+								/>
+								<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+								<div class="absolute bottom-3 left-3 right-3">
+									<h3 class="text-white font-bold text-lg leading-tight">{wpis.data.title}</h3>
+									<p class="text-white/90 text-sm mt-1">{rokWpisu(wpis)}</p>
+								</div>
+								<div class="absolute top-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
+									{zdjec(zdjecia.length)}
+								</div>
 							</div>
-							<div class="absolute top-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
-								{event.photos} zdjęć
-							</div>
-						</div>
-					</a>
-				))}
-			</div>
-		</section>
-		</ScrollReveal>
+						</a>
+					))}
+				</div>
+			</section>
+		)}
 
 		<!-- Stats -->
 		<ScrollReveal animation="scale">
@@ -268,11 +121,11 @@ const totalArchivePhotos = archiveEvents.reduce((sum, e) => sum + e.photos, 0);
 
 				<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
 					<div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl">
-						<div class="text-3xl md:text-4xl font-bold mb-2 text-accent-300">600+</div>
+						<div class="text-3xl md:text-4xl font-bold mb-2 text-accent-300">{ileZdjec(wydarzenia)}</div>
 						<div class="text-primary-50 text-sm">Zdjęć w galerii</div>
 					</div>
 					<div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl">
-						<div class="text-3xl md:text-4xl font-bold mb-2 text-accent-300">18</div>
+						<div class="text-3xl md:text-4xl font-bold mb-2 text-accent-300">{wydarzenia.length}</div>
 						<div class="text-primary-50 text-sm">Różnych wydarzeń</div>
 					</div>
 					<div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl">

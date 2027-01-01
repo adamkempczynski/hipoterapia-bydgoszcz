@@ -1,39 +1,15 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import ScrollReveal from '../components/ScrollReveal.astro';
 import WaveDivider from '../components/WaveDivider.astro';
 
+import { KATEGORIE } from '../lib/kategorie';
+import { adresWpisu, dataWpisu, okladka, pobierzWpisy, zajawka } from '../lib/aktualnosci';
+
 import heroImage from '../assets/hero-image-v2.webp';
 
-const allPosts = await getCollection('aktualnosci');
-
-const sortedPosts = allPosts.sort((
-    a: CollectionEntry<'aktualnosci'>,
-    b: CollectionEntry<'aktualnosci'>
-) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const categoryColors: Record<string, { bg: string; text: string }> = {
-	'biwaki-wycieczki': { bg: 'bg-primary-100', text: 'text-primary-800' },
-	'wydarzenia-sportowe': { bg: 'bg-blue-100', text: 'text-blue-800' },
-	'zebrania-organizacyjne': { bg: 'bg-gray-100', text: 'text-gray-700' },
-	'wydarzenia-spoleczne': { bg: 'bg-accent-100', text: 'text-accent-800' },
-	'programy-dotacyjne': { bg: 'bg-secondary-100', text: 'text-secondary-800' },
-};
-
-const categoryNames: Record<string, string> = {
-	'biwaki-wycieczki': 'Biwaki i wycieczki',
-	'wydarzenia-sportowe': 'Wydarzenia sportowe',
-	'zebrania-organizacyjne': 'Zebrania i sprawy organizacyjne',
-	'wydarzenia-spoleczne': 'Wydarzenia społeczne',
-	'programy-dotacyjne': 'Programy dotacyjne',
-};
-
-function getCategoryStyle(category?: string) {
-	if (!category) return { bg: 'bg-primary-100', text: 'text-primary-800' };
-	return categoryColors[category] || { bg: 'bg-primary-100', text: 'text-primary-800' };
-}
+const sortedPosts = (await pobierzWpisy()).slice(0, 4);
 ---
 
 <MainLayout title="Profesjonalna Hipoterapia w Bydgoszczy od 1995 roku - BTH Myślęcinek">
@@ -245,9 +221,9 @@ function getCategoryStyle(category?: string) {
 						<div class="grid md:grid-cols-2 gap-0">
 							{/* Image Section */}
 							<div class="relative h-72 md:h-96 overflow-hidden">
-								{sortedPosts[0].data.gallery && sortedPosts[0].data.gallery.length > 0 ? (
+								{okladka(sortedPosts[0]) ? (
 									<img
-										src={sortedPosts[0].data.gallery[0]}
+										src={okladka(sortedPosts[0])}
 										alt={sortedPosts[0].data.title}
 										loading="eager"
 										class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -267,16 +243,13 @@ function getCategoryStyle(category?: string) {
 							{/* Content Section */}
 							<div class="p-8 md:p-10 flex flex-col justify-center">
 								<div class="mb-4">
-									{sortedPosts[0].data.category && (() => {
-										const style = getCategoryStyle(sortedPosts[0].data.category);
-										return (
-											<span class:list={['inline-block px-3 py-1 text-sm font-medium rounded-full mb-4', style.bg, style.text]}>
-												{categoryNames[sortedPosts[0].data.category]}
-											</span>
-										);
-									})()}
+									{sortedPosts[0].data.category && (
+										<span class:list={['inline-block px-3 py-1 text-sm font-medium rounded-full mb-4', KATEGORIE[sortedPosts[0].data.category].styl]}>
+											{KATEGORIE[sortedPosts[0].data.category].nazwa}
+										</span>
+									)}
 									<h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 group-hover:text-primary-600 transition-colors">
-										<a href={`/aktualnosci/wpis/${sortedPosts[0].slug}/`}>
+										<a href={adresWpisu(sortedPosts[0])}>
 											{sortedPosts[0].data.title}
 										</a>
 									</h3>
@@ -284,20 +257,16 @@ function getCategoryStyle(category?: string) {
 										<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
 										</svg>
-										{sortedPosts[0].data.pubDate.toLocaleDateString('pl-PL', {
-											day: 'numeric',
-											month: 'long',
-											year: 'numeric'
-										})}
+										{dataWpisu(sortedPosts[0])}
 									</p>
 								</div>
-								{sortedPosts[0].data.description && (
+								{zajawka(sortedPosts[0]) && (
 									<p class="text-gray-600 text-lg mb-6 line-clamp-3 leading-relaxed">
-										{sortedPosts[0].data.description}
+										{zajawka(sortedPosts[0])}
 									</p>
 								)}
 								<a
-									href={`/aktualnosci/wpis/${sortedPosts[0].slug}/`}
+									href={adresWpisu(sortedPosts[0])}
 									class="inline-flex items-center text-primary-600 hover:text-primary-700 font-semibold text-lg transition-all group-hover:gap-3 gap-2"
 								>
 									Czytaj więcej
@@ -313,22 +282,13 @@ function getCategoryStyle(category?: string) {
 
 			{/* Other Posts Grid */}
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-				{sortedPosts.slice(1, 4).map((post: CollectionEntry<'aktualnosci'>, index: number) => (
+				{sortedPosts.slice(1).map((post, index) => (
 					<ScrollReveal animation="up" delay={index * 100}>
 						<article class="card overflow-hidden group hover:shadow-xl transition-all duration-300 h-full bg-white">
-							{post.data.image ? (
+							{okladka(post) ? (
 								<div class="overflow-hidden">
 									<img
-										src={post.data.image}
-										alt={post.data.title}
-										loading="lazy"
-										class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-									/>
-								</div>
-							) : post.data.gallery && post.data.gallery.length > 0 ? (
-								<div class="overflow-hidden">
-									<img
-										src={post.data.gallery[0]}
+										src={okladka(post)}
 										alt={post.data.title}
 										loading="lazy"
 										class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -338,29 +298,25 @@ function getCategoryStyle(category?: string) {
 							<div class="p-6">
 								<div class="mb-4">
 									{post.data.category && (
-										<span class:list={['inline-block px-3 py-1 text-sm font-medium rounded-full mb-3', getCategoryStyle(post.data.category).bg, getCategoryStyle(post.data.category).text]}>
-											{categoryNames[post.data.category]}
+										<span class:list={['inline-block px-3 py-1 text-sm font-medium rounded-full mb-3', KATEGORIE[post.data.category].styl]}>
+											{KATEGORIE[post.data.category].nazwa}
 										</span>
 									)}
 									<h3 class="text-xl font-semibold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
-										<a href={`/aktualnosci/wpis/${post.slug}/`}>{post.data.title}</a>
+										<a href={adresWpisu(post)}>{post.data.title}</a>
 									</h3>
 									<p class="text-sm text-gray-500 mb-3 flex items-center">
 										<svg class="w-4 h-4 mr-1.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
 										</svg>
-										{post.data.pubDate.toLocaleDateString('pl-PL', {
-											day: 'numeric',
-											month: 'long',
-											year: 'numeric'
-										})}
+										{dataWpisu(post)}
 									</p>
 								</div>
-								{post.data.description && (
-									<p class="text-gray-600 mb-4 line-clamp-3">{post.data.description}</p>
+								{zajawka(post) && (
+									<p class="text-gray-600 mb-4 line-clamp-3">{zajawka(post)}</p>
 								)}
 								<a
-									href={`/aktualnosci/wpis/${post.slug}/`}
+									href={adresWpisu(post)}
 									class="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium transition-all group-hover:gap-2 gap-1"
 								>
 									Czytaj więcej

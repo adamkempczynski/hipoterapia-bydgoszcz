@@ -1,147 +1,63 @@
 ---
-import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import WpisNaLiscie from '../../components/WpisNaLiscie.astro';
+import { KATEGORIE } from '../../lib/kategorie';
+import { pobierzWpisy, rokWpisu } from '../../lib/aktualnosci';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('aktualnosci');
-
-  // Zbieramy wszystkie lata z postów
-  const years = [...new Set(posts.map(post => post.data.pubDate.getFullYear()))]
-    .sort((a, b) => b - a);
-
-  return years.map(year => ({
-    params: { year: year.toString() },
-    props: {
-      year,
-      posts: posts.filter(post => post.data.pubDate.getFullYear() === year)
-        .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-    }
+  const wpisy = await pobierzWpisy();
+  return [...new Set(wpisy.map(rokWpisu))].map(rok => ({
+    params: { year: String(rok) },
+    props: { rok, wpisy: wpisy.filter(wpis => rokWpisu(wpis) === rok) },
   }));
 }
 
-const { year, posts } = Astro.props;
+const { rok, wpisy } = Astro.props;
 
-const categories = {
-  'biwaki-wycieczki': 'Biwaki i wycieczki',
-  'wydarzenia-sportowe': 'Wydarzenia sportowe',
-  'zebrania-organizacyjne': 'Zebrania i sprawy organizacyjne',
-  'wydarzenia-spoleczne': 'Wydarzenia społeczne',
-  'programy-dotacyjne': 'Programy dotacyjne'
-};
-
-// Grupowanie postów według miesięcy
-const postsByMonth = posts.reduce((acc, post) => {
-  const month = post.data.pubDate.getMonth();
-  if (!acc[month]) {
-    acc[month] = [];
-  }
-  acc[month].push(post);
-  return acc;
-}, {} as Record<number, typeof posts>);
-
-const monthNames = [
+const MIESIACE = [
   'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
   'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
 ];
+// Wpisy są już ułożone od najnowszego, więc miesiące też wychodzą malejąco.
+const miesiace = [...new Set(wpisy.map(wpis => wpis.data.pubDate.getUTCMonth()))];
+const kategorie = Object.entries(KATEGORIE)
+  .map(([klucz, { nazwa }]) => ({ klucz, nazwa, ile: wpisy.filter(wpis => wpis.data.category === klucz).length }))
+  .filter(({ ile }) => ile > 0);
 ---
 
-<MainLayout title={`Aktualności ${year}`}>
+<MainLayout title={`Aktualności ${rok}`}>
   <PageHero
-    title={`Aktualności ${year}`}
-    breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Aktualności', href: '/aktualnosci/' }, { label: year.toString() }]}
+    title={`Aktualności ${rok}`}
+    breadcrumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Aktualności', href: '/aktualnosci/' }, { label: String(rok) }]}
   />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-    <a href="/aktualnosci/" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
-      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Wszystkie aktualności
-    </a>
-    <div class="flex flex-wrap gap-2">
-      {Object.entries(categories).map(([key, name]) => {
-        const categoryPosts = posts.filter(post => post.data.category === key);
-        return categoryPosts.length > 0 ? (
-          <a href={`/aktualnosci/kategoria/${key}/`} class="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 text-sm font-medium rounded-full hover:bg-primary-200 transition-colors">
-            {name} ({categoryPosts.length})
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <a href="/aktualnosci/" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        Wszystkie aktualności
+      </a>
+      <div class="flex flex-wrap gap-2">
+        {kategorie.map(({ klucz, nazwa, ile }) => (
+          <a href={`/aktualnosci/kategoria/${klucz}/`} class="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 text-sm font-medium rounded-full hover:bg-primary-200 transition-colors">
+            {nazwa} ({ile})
           </a>
-        ) : null;
-      })}
+        ))}
+      </div>
     </div>
-  </div>
 
-  <div class="space-y-8">
-    {Object.keys(postsByMonth)
-      .map(month => parseInt(month))
-      .sort((a, b) => b - a)
-      .map(month => (
-        <section class="card p-8">
-          <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-            <svg class="w-6 h-6 text-primary-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
-            {monthNames[month]} {year}
-          </h2>
+    <div class="space-y-8">
+      {miesiace.map(miesiac => (
+        <section class="card p-6 sm:p-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">{MIESIACE[miesiac]} {rok}</h2>
           <div class="space-y-6">
-            {postsByMonth[month].map(post => (
-              <article class="group border-l-4 border-primary-200 hover:border-primary-500 bg-gray-50 hover:bg-white rounded-r-lg p-6 transition-all duration-300 hover:shadow-md">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div class="flex-1">
-                    <h3 class="text-xl font-semibold text-gray-900 group-hover:text-primary-700 transition-colors mb-2">
-                      <a href={`/aktualnosci/wpis/${post.slug}/`} class="text-decoration-none">{post.data.title}</a>
-                    </h3>
-                    <div class="flex flex-wrap items-center gap-4 mb-3">
-                      <time class="text-sm text-gray-500 flex items-center">
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                        {post.data.pubDate.toLocaleDateString('pl-PL', {
-                          day: 'numeric',
-                          month: 'long',
-                          year: 'numeric'
-                        })}
-                      </time>
-                      {post.data.category && (
-                        <span class="inline-flex items-center px-3 py-1 bg-primary-100 text-primary-800 text-sm font-medium rounded-full">
-                          {categories[post.data.category]}
-                        </span>
-                      )}
-                    </div>
-                    {post.data.description && (
-                      <p class="text-gray-600 line-clamp-2">{post.data.description}</p>
-                    )}
-                  </div>
-                  <div class="flex-shrink-0">
-                    <a
-                      href={`/aktualnosci/wpis/${post.slug}/`}
-                      class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors"
-                    >
-                      Czytaj
-                      <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
+            {wpisy.filter(wpis => wpis.data.pubDate.getUTCMonth() === miesiac).map(wpis => <WpisNaLiscie wpis={wpis} />)}
           </div>
         </section>
       ))}
-  </div>
-
-  {posts.length === 0 && (
-    <div class="card p-8 text-center">
-      <p class="text-gray-600 mb-4">Brak aktualności z {year} roku.</p>
-      <a href="/aktualnosci/" class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors">
-        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Powrót do wszystkich aktualności
-      </a>
     </div>
-  )}
   </div>
 </MainLayout>

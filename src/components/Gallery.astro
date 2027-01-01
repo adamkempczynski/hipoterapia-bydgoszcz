@@ -2,9 +2,10 @@
 interface Props {
   imagePaths: string[];
   galleryId: string;
+  title?: string;
 }
 
-const { imagePaths, galleryId } = Astro.props;
+const { imagePaths, galleryId, title = 'Galeria' } = Astro.props;
 
 ---
 
@@ -19,14 +20,14 @@ const { imagePaths, galleryId } = Astro.props;
       {/* Główny element galerii */}
       <a
         href={path}
-        class="glightbox gallery-item group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+        class="glightbox gallery-item group block relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
         data-gallery={galleryId}
         data-title={`${index + 1} z ${imagePaths.length}`}
         style="opacity: 0;"
       >
         <img
           data-src={path}
-          alt={`Zdjęcie z galerii ${galleryId} - obraz ${index + 1}`}
+          alt={`${title} - zdjęcie ${index + 1} z ${imagePaths.length}`}
           class="gallery-image w-full h-64 md:h-72 object-cover group-hover:scale-110 transition-transform duration-500"
           data-item-index={index}
         />
